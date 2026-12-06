@@ -174,6 +174,49 @@ label{color:#607895}.btn{background:linear-gradient(135deg,#176fe8,#3898fa);box-
 [data-t=dark] .ch button,[data-t=dark] .pc{background:rgba(255,255,255,.07);color:#d8e8ff;border-color:var(--bd)}
 @media(max-width:370px){.nav{left:8px;right:8px;padding-inline:4px}.nav button{min-width:49px;padding-inline:6px;font-size:10px}}
 
+
+/* MobileYar visual system v2 — brighter reference-matched layout */
+:root{--bg:#f1f7ff;--bg2:#dcecff;--tx:#142b4b;--mu:#647b98;--cd:rgba(255,255,255,.72);--bd:rgba(66,125,194,.17);--ac:#176fe8;--gr:#0da77b;--rd:#df536b;--yl:#c88417;--sh:rgba(255,255,255,.82)}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{background:radial-gradient(110% 46% at 50% 0%,#d7e9ff 0%,#f3f8ff 60%,#eaf2fc 100%) fixed;color:var(--tx);overscroll-behavior-y:contain}
+main{padding:18px 16px calc(124px + env(safe-area-inset-bottom));max-width:560px}
+.nh-head{padding:5px 2px 13px;border-bottom:1px solid rgba(67,125,194,.12)}
+.nh-brand h1{color:#143a69;font-weight:900}.nh-brand small{color:#6683a7}
+.nh-ib{background:rgba(255,255,255,.66);border:1px solid rgba(68,125,190,.2);color:#2868ad;box-shadow:0 5px 18px rgba(37,89,150,.08)}
+.nh-date{color:#627c9d}
+.nh-date button{background:rgba(255,255,255,.72);border:1px solid var(--bd);border-radius:14px;color:#176fe8}
+.nh-hero{margin:16px 0 14px;border-radius:30px;padding:20px 18px 0;background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(226,240,255,.88));border:1px solid rgba(61,131,213,.2);box-shadow:0 16px 38px rgba(31,91,165,.12),inset 0 1px #fff;color:#17365f;overflow:hidden}
+.nh-top{min-height:145px}.nh-copy .t{color:#416487;font-size:13px}.nh-num{color:#123d75;font-size:30px;font-weight:900}.nh-num small{color:#6381a5}.nh-bal{color:#617b9b;font-size:12px}
+.nh-copy .t svg,.nh-bal svg{color:#2479e8}
+.nh-stats{margin:14px -18px 0;padding:12px 8px;background:rgba(213,231,253,.62);border-top:1px solid rgba(63,119,190,.14);border-radius:0 0 28px 28px}
+.nh-stats button{color:#345779;font-size:12px}.nh-stats b{color:#155db8;display:flex;align-items:center;justify-content:center;gap:5px}
+.kp{gap:9px;margin:0 0 14px}.kp>div{border-radius:21px;padding:13px 12px;color:#1b3d63;background:rgba(255,255,255,.74)!important;border:1px solid rgba(66,125,194,.16);box-shadow:0 8px 23px rgba(32,83,145,.07),inset 0 1px #fff}
+.kp small{color:#6a819d;opacity:1}.kp b{color:#155eb5}.kp em{color:#7186a0;opacity:1}
+.nh-card,.glass,.it,.tile,.nh-grid button{background:rgba(255,255,255,.7);border:1px solid rgba(66,125,194,.16);box-shadow:0 8px 24px rgba(32,83,145,.07),inset 0 1px rgba(255,255,255,.95);backdrop-filter:blur(22px) saturate(155%);-webkit-backdrop-filter:blur(22px) saturate(155%)}
+.nh-card{border-radius:24px;padding:16px 14px 7px;margin-bottom:13px}.nh-card h2{color:#18395f}.nh-card h2 svg{color:#176fe8}
+.nh-grid{gap:9px;margin:0 0 16px}.nh-grid button{border-radius:20px;color:#1c3c61;padding:13px 3px 11px}.nh-grid span{box-shadow:0 5px 16px rgba(42,112,204,.12)}
+.nh-row{border-color:rgba(63,119,190,.13)}.nh-row .m b,.it b{color:#1a3557}.nh-row .m small,.it small{color:#6b809b}
+.nav{position:fixed;z-index:8;bottom:calc(12px + env(safe-area-inset-bottom));left:14px;right:14px;max-width:520px;min-height:76px;padding:8px 9px;border-radius:28px;background:rgba(255,255,255,.72);border:1px solid rgba(79,137,205,.27);backdrop-filter:blur(30px) saturate(185%);-webkit-backdrop-filter:blur(30px) saturate(185%);box-shadow:0 14px 36px rgba(27,74,132,.17),inset 0 1px rgba(255,255,255,.98)}
+.nav button{color:#7186a1;font-weight:700;min-width:55px;padding:7px 10px}.nav button.on{color:#1268d8;background:rgba(36,123,232,.11);box-shadow:none}.nav button span{font-size:22px}
+.nav .fab{background:linear-gradient(145deg,#1685f7,#145bd7);color:#fff;border:2px solid rgba(255,255,255,.95);box-shadow:0 7px 20px rgba(26,111,218,.35);width:56px;height:56px;min-width:56px;margin-top:-17px}
+.sheet{background:rgba(248,251,255,.97);color:#173252;border:1px solid rgba(83,137,197,.2);box-shadow:0 -16px 48px rgba(23,65,115,.16)}
+input,select,textarea{background:rgba(255,255,255,.88);color:#183554;border-color:rgba(67,121,184,.24);box-shadow:inset 0 1px 3px rgba(32,78,130,.04)}
+label{color:#607895}.btn{background:linear-gradient(135deg,#176fe8,#3898fa);box-shadow:0 7px 18px rgba(23,111,232,.18)}.btn.s{background:rgba(35,111,205,.08);color:#205c9f;border:1px solid rgba(49,113,188,.2)}
+[data-t=dark]{--bg:#07152d;--bg2:#102d58;--tx:#edf5ff;--mu:#a6bad5;--cd:rgba(18,39,70,.76);--bd:rgba(148,185,231,.18);--ac:#55a5ff;--gr:#40d6b0;--rd:#ff718b;--yl:#ffc76b;--sh:rgba(8,20,42,.94)}
+[data-t=dark] body{background:radial-gradient(110% 48% at 50% 0%,#153d75 0%,#08172f 62%,#061126 100%) fixed;color:var(--tx)}
+[data-t=dark] .nh-hero{background:linear-gradient(145deg,rgba(21,58,108,.94),rgba(7,25,55,.96));border-color:rgba(96,165,250,.28);color:#eff6ff}
+[data-t=dark] .nh-brand h1,[data-t=dark] .nh-copy .t,[data-t=dark] .nh-num,[data-t=dark] .nh-stats button,[data-t=dark] .nh-stats b,[data-t=dark] .nh-card h2,[data-t=dark] .nh-row .m b,[data-t=dark] .it b{color:#eff6ff}
+[data-t=dark] .nh-brand small,[data-t=dark] .nh-date,[data-t=dark] .nh-bal,[data-t=dark] .kp small,[data-t=dark] .kp em,[data-t=dark] .nh-row .m small,[data-t=dark] .it small{color:#a6bad5}
+[data-t=dark] .nh-stats{background:rgba(0,0,0,.2);border-color:var(--bd)}
+[data-t=dark] .kp>div,[data-t=dark] .nh-grid button,[data-t=dark] .nh-card,[data-t=dark] .it,[data-t=dark] .tile,[data-t=dark] .glass{background:rgba(13,34,65,.78)!important;border-color:rgba(148,185,231,.17);color:#edf5ff}
+[data-t=dark] .kp b{color:#8bc4ff}
+[data-t=dark] .nav{background:rgba(5,18,40,.78);border-color:rgba(148,185,231,.2);box-shadow:0 12px 34px rgba(0,0,0,.34)}
+[data-t=dark] .nav button{color:#a6bad5}[data-t=dark] .nav button.on{color:#8bc4ff;background:rgba(47,132,235,.18)}
+[data-t=dark] .sheet{background:rgba(9,26,52,.97);color:#edf5ff;border-color:rgba(148,185,231,.18)}
+[data-t=dark] input,[data-t=dark] select,[data-t=dark] textarea{background:rgba(255,255,255,.07);color:#edf5ff;border-color:rgba(148,185,231,.2)}
+[data-t=dark] label{color:#a6bad5}[data-t=dark] .btn.s{background:rgba(80,151,235,.12);color:#b9d9ff;border-color:rgba(148,185,231,.2)}
+@media(max-width:370px){.nav{left:8px;right:8px;padding-inline:4px}.nav button{min-width:48px;padding-inline:5px;font-size:10px}.kp{gap:6px}.kp>div{padding:11px 8px}}
+
 </style></head><body><div id="spl" onclick="SPX()" style="position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at top,#174b91,#06122e 70%);transition:opacity .5s"></div>
 <main id="app"></main>
 <nav class="nav"><button data-v="home" onclick="G('home')"><span>⌂</span>خانه</button><button data-v="cust" onclick="G('cust')"><span>☺</span>تعمیرات</button><button class="fab" onclick="E(0)">+</button><button data-v="rep" onclick="G('rep')"><span>▥</span>گزارش‌ها</button><button data-v="set" onclick="G('set')"><span>⚙</span>بیشتر</button></nav>
