@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#071a3f">
+<meta name="theme-color" content="#eaf3ff">
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
 <title>موبایل‌یار | MobileYar</title>
 <style>
@@ -476,5 +476,5 @@ function NG(){sheet(`<h2>راهنمای اعلان‌ها</h2><button class="btn
 async function NTEST(){const ln=LN();try{if(ln){const p=await ln.requestPermissions();if(p.display!='granted')return toast('اجازه اعلان داده نشد');await ln.schedule({notifications:[{id:999980,title:'موبایل‌یار',body:'اعلان آزمایشی ✓ اعلان‌ها کار می‌کنند',schedule:{at:new Date(Date.now()+1e4),allowWhileIdle:true}}]});toast('تا ۱۰ ثانیه دیگر اعلان می‌آید؛ برنامه را ببند و صبر کن')}else{if(!('Notification' in window))return toast('این مرورگر اعلان ندارد');if(Notification.permission!='granted'&&await Notification.requestPermission()!='granted')return toast('اجازه اعلان داده نشد');toast('تا ۱۰ ثانیه دیگر اعلان می‌آید');setTimeout(()=>new Notification('موبایل‌یار',{body:'اعلان آزمایشی ✓'}),1e4)}}catch(e){toast('اعلان آزمایشی ناموفق بود')}}
 
 /* First launch after the visual refresh defaults to the selected light-blue theme; user can still toggle it later. */
-if(!localStorage.getItem(K+'_theme_migrated')){D.light=1;localStorage.setItem(K+'_theme_migrated','1');save();R();}
+if(!localStorage.getItem(K+'_theme_migrated_v2')){D.light=1;localStorage.setItem(K+'_theme_migrated_v2','1');save();R();}
 </script></body></html>
