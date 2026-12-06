@@ -132,6 +132,48 @@ main{max-width:560px;padding:14px 16px calc(124px + env(safe-area-inset-bottom))
 
 .nh-date button{width:40px;height:40px;font-size:20px;line-height:1}
 .nh-copy .t{display:flex;align-items:center;gap:8px}.eyb{margin-inline-start:auto;border:1px solid #6b9eea55;background:rgba(30,65,125,.42);color:#eaf5ff;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;padding:0}
+
+/* MobileYar — Professional Blue Glass UI */
+:root{--bg:#f2f7ff;--bg2:#dceaff;--tx:#152b4b;--mu:#637894;--cd:rgba(255,255,255,.72);--bd:rgba(63,119,190,.18);--ac:#176fe8;--gr:#0d9b75;--rd:#df536b;--yl:#c88417;--sh:rgba(255,255,255,.84)}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{background:radial-gradient(110% 42% at 50% 0%,#d7e8ff 0%,#f3f7ff 62%,#edf3fc 100%) fixed;color:var(--tx);overscroll-behavior-y:contain}
+main{padding:16px 15px calc(118px + env(safe-area-inset-bottom));max-width:560px}
+.nh-hero{background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(226,239,255,.88));border:1px solid rgba(59,130,246,.2);box-shadow:0 14px 36px rgba(31,91,165,.12),inset 0 1px #fff;color:#17365f}
+.nh-copy .t{color:#315477}.nh-num{color:#123d75}.nh-num small,.nh-copy .t svg,.nh-bal svg{color:#2479e8}
+.nh-stats{background:rgba(220,235,255,.58);border-top:1px solid rgba(63,119,190,.14)}
+.nh-stats button{color:#244365}.nh-stats b{color:#155db8}
+.nh-grid button,.nh-card,.it,.tile,.glass{background:rgba(255,255,255,.7);border:1px solid rgba(66,125,194,.16);box-shadow:0 8px 24px rgba(32,83,145,.07),inset 0 1px rgba(255,255,255,.95);backdrop-filter:blur(22px) saturate(155%);-webkit-backdrop-filter:blur(22px) saturate(155%)}
+.nh-grid button{color:#1c3c61}.nh-grid span{box-shadow:0 5px 16px rgba(42,112,204,.12)}
+.nh-card h2{color:#18395f}.nh-row{border-color:rgba(63,119,190,.13)}
+.nh-row .m b,.it b{color:#1a3557}.nh-row .m small,.it small{color:#6b809b}
+.nav{bottom:calc(10px + env(safe-area-inset-bottom));left:12px;right:12px;max-width:520px;min-height:68px;padding:7px 8px;border-radius:25px;background:rgba(255,255,255,.76);border:1px solid rgba(79,137,205,.25);backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);box-shadow:0 12px 34px rgba(27,74,132,.16),inset 0 1px rgba(255,255,255,.95)}
+.nav button{color:#6d829e;font-weight:650;min-width:56px}.nav button.on{color:#1268d8;background:rgba(36,123,232,.11);box-shadow:inset 0 -2px 0 #287fe8}
+.nav .fab{background:linear-gradient(145deg,#1685f7,#145bd7);color:#fff;border:2px solid rgba(255,255,255,.9);box-shadow:0 7px 20px rgba(26,111,218,.35);width:56px;height:56px;min-width:56px}
+.sheet{background:rgba(248,251,255,.96);color:#173252;border:1px solid rgba(83,137,197,.2);box-shadow:0 -16px 48px rgba(23,65,115,.16)}
+input,select,textarea{background:rgba(255,255,255,.88);color:#183554;border-color:rgba(67,121,184,.24);box-shadow:inset 0 1px 3px rgba(32,78,130,.04)}
+label{color:#607895}.btn{background:linear-gradient(135deg,#176fe8,#3898fa);box-shadow:0 7px 18px rgba(23,111,232,.18)}
+.btn.s{background:rgba(35,111,205,.08);color:#205c9f;border:1px solid rgba(49,113,188,.2)}
+.ch button,.pc{background:rgba(255,255,255,.8);color:#34516f;border-color:rgba(67,121,184,.2)}
+.ch .on,.pc.on{background:#176fe8;color:white}
+.bk{background:rgba(17,39,69,.36);backdrop-filter:blur(5px)}
+#toast{box-shadow:0 8px 26px rgba(0,0,0,.18)}
+/* Dark mode remains available from the theme toggle */
+[data-t=dark]{--bg:#07152d;--bg2:#102d58;--tx:#edf5ff;--mu:#a6bad5;--cd:rgba(18,39,70,.76);--bd:rgba(148,185,231,.18);--ac:#55a5ff;--gr:#40d6b0;--rd:#ff718b;--yl:#ffc76b;--sh:rgba(8,20,42,.94)}
+[data-t=dark] body{background:radial-gradient(110% 48% at 50% 0%,#153d75 0%,#08172f 62%,#061126 100%) fixed;color:var(--tx)}
+[data-t=dark] .nh-hero{background:linear-gradient(145deg,rgba(21,58,108,.94),rgba(7,25,55,.96));border-color:rgba(96,165,250,.28);color:#eff6ff;box-shadow:0 14px 36px rgba(0,0,0,.18)}
+[data-t=dark] .nh-copy .t,[data-t=dark] .nh-num,[data-t=dark] .nh-stats button,[data-t=dark] .nh-stats b{color:#eff6ff}
+[data-t=dark] .nh-stats{background:rgba(0,0,0,.2);border-color:var(--bd)}
+[data-t=dark] .nh-grid button,[data-t=dark] .nh-card,[data-t=dark] .it,[data-t=dark] .tile,[data-t=dark] .glass{background:rgba(13,34,65,.78);border-color:rgba(148,185,231,.17);color:#edf5ff}
+[data-t=dark] .nh-card h2,[data-t=dark] .nh-row .m b,[data-t=dark] .it b{color:#edf5ff}
+[data-t=dark] .nh-row .m small,[data-t=dark] .it small{color:#a6bad5}
+[data-t=dark] .nav{background:rgba(5,18,40,.78);border-color:rgba(148,185,231,.2);box-shadow:0 12px 34px rgba(0,0,0,.34)}
+[data-t=dark] .nav button{color:#a6bad5}[data-t=dark] .nav button.on{color:#8bc4ff;background:rgba(47,132,235,.18)}
+[data-t=dark] .sheet{background:rgba(9,26,52,.97);color:#edf5ff;border-color:rgba(148,185,231,.18)}
+[data-t=dark] input,[data-t=dark] select,[data-t=dark] textarea{background:rgba(255,255,255,.07);color:#edf5ff;border-color:rgba(148,185,231,.2)}
+[data-t=dark] label{color:#a6bad5}[data-t=dark] .btn.s{background:rgba(80,151,235,.12);color:#b9d9ff;border-color:rgba(148,185,231,.2)}
+[data-t=dark] .ch button,[data-t=dark] .pc{background:rgba(255,255,255,.07);color:#d8e8ff;border-color:var(--bd)}
+@media(max-width:370px){.nav{left:8px;right:8px;padding-inline:4px}.nav button{min-width:49px;padding-inline:6px;font-size:10px}}
+
 </style></head><body><div id="spl" onclick="SPX()" style="position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at top,#174b91,#06122e 70%);transition:opacity .5s"></div>
 <main id="app"></main>
 <nav class="nav"><button data-v="home" onclick="G('home')"><span>⌂</span>خانه</button><button data-v="cust" onclick="G('cust')"><span>☺</span>تعمیرات</button><button class="fab" onclick="E(0)">+</button><button data-v="rep" onclick="G('rep')"><span>▥</span>گزارش‌ها</button><button data-v="set" onclick="G('set')"><span>⚙</span>بیشتر</button></nav>
@@ -389,4 +431,7 @@ setInterval(DS,6e4);DS();document.addEventListener('visibilitychange',()=>{if(!d
 /* v14: notification guide + test, switch for app-sent morning Telegram message */
 function NG(){sheet(`<h2>راهنمای اعلان‌ها</h2><button class="btn" onclick="NTEST()">ارسال اعلان آزمایشی (۱۰ ثانیه دیگر)</button><p style="color:var(--mu);font-size:13px">اگر بعد از بستن برنامه اعلان نیامد، در گوشی‌های شیائومی (MIUI/HyperOS) و مشابه آن این کارها را بکن:</p><ol style="line-height:2;font-size:14px;padding-inline-start:20px;margin:0"><li>تنظیمات گوشی ← برنامه‌ها ← موبایل‌یار ← «شروع خودکار» (Autostart) را روشن کن.</li><li>همان‌جا «صرفه‌جویی باتری» (Battery saver) را روی «بدون محدودیت» (No restrictions) بگذار.</li><li>اعلان‌ها (Notifications) را برای برنامه روشن بگذار.</li><li>در لیست برنامه‌های اخیر روی کارت موبایل‌یار نگه دار و «قفل» (Lock) را بزن تا بسته نشود.</li><li>اگر گزینه‌ی «هشدارها و یادآورها» (Alarms &amp; reminders) دیدی، برای برنامه مجازش کن.</li></ol><h2 style="margin-top:14px">چند نکته</h2><p style="color:var(--mu);font-size:13px;line-height:1.9">• اعلان گوشی سر ساعت می‌آید، ولی پیام صبح و گزارش شب فقط وقتی به ربات می‌روند که برنامه باز شود.<br>• رمز و الگوی گوشی مشتری‌ها در پشتیبان و تلگرام ذخیره نمی‌شود و با بازیابی پشتیبان پاک می‌شود.<br>• اگر رمز ورود برنامه را فراموش کنی راه بازیابی نیست؛ پشتیبان بگیر.</p>`)}
 async function NTEST(){const ln=LN();try{if(ln){const p=await ln.requestPermissions();if(p.display!='granted')return toast('اجازه اعلان داده نشد');await ln.schedule({notifications:[{id:999980,title:'موبایل‌یار',body:'اعلان آزمایشی ✓ اعلان‌ها کار می‌کنند',schedule:{at:new Date(Date.now()+1e4),allowWhileIdle:true}}]});toast('تا ۱۰ ثانیه دیگر اعلان می‌آید؛ برنامه را ببند و صبر کن')}else{if(!('Notification' in window))return toast('این مرورگر اعلان ندارد');if(Notification.permission!='granted'&&await Notification.requestPermission()!='granted')return toast('اجازه اعلان داده نشد');toast('تا ۱۰ ثانیه دیگر اعلان می‌آید');setTimeout(()=>new Notification('موبایل‌یار',{body:'اعلان آزمایشی ✓'}),1e4)}}catch(e){toast('اعلان آزمایشی ناموفق بود')}}
+
+/* First launch after the visual refresh defaults to the selected light-blue theme; user can still toggle it later. */
+if(!localStorage.getItem(K+'_theme_migrated')){D.light=1;localStorage.setItem(K+'_theme_migrated','1');save();R();}
 </script></body></html>
