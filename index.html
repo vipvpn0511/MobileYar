@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#eff6ff"><meta name="description" content="موبایل‌یار؛ مدیریت هوشمند تعمیرگاه موبایل">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./css/style.css"><title>موبایل‌یار | MobileYar</title>
+</head>
+<body>
+<header class="topbar"><div class="brand"><div class="logo">M</div><div><b>موبایل‌یار</b><small>مدیریت هوشمند تعمیرگاه</small></div></div><button id="themeBtn" class="icon-btn" aria-label="تغییر پوسته">☼</button></header>
+<main class="wrap">
+<section class="welcome"><div><span class="eyebrow">داشبورد مدیریت</span><h1>سلام، خوش اومدی 👋</h1><p>وضعیت امروز تعمیرگاهت رو یک‌جا ببین.</p></div><div class="date" id="today"></div></section>
+<section class="stats">
+<article class="stat"><span>کل پذیرش‌ها</span><strong id="totalCount">۰</strong><small>تمام سفارش‌ها</small></article>
+<article class="stat"><span>در حال تعمیر</span><strong id="activeCount">۰</strong><small>نیازمند پیگیری</small></article>
+<article class="stat"><span>آماده تحویل</span><strong id="readyCount">۰</strong><small>منتظر مشتری</small></article>
+</section>
+<section class="panel">
+<div class="section-head"><div><span class="eyebrow">مدیریت سفارش‌ها</span><h2>ثبت تعمیر جدید</h2></div><span class="pill">ثبت سریع</span></div>
+<form id="repairForm" class="form-grid">
+<label>نام مشتری<input name="customer" required placeholder="مثلاً علی رضایی"></label>
+<label>شماره تماس<input name="phone" required inputmode="tel" placeholder="09xxxxxxxxx"></label>
+<label>مدل دستگاه<input name="device" required placeholder="مثلاً iPhone 13"></label>
+<label>ایراد دستگاه<input name="issue" required placeholder="شرح مشکل دستگاه"></label>
+<label>هزینه تخمینی (تومان)<input name="price" type="number" min="0" placeholder="اختیاری"></label>
+<label>وضعیت<select name="status"><option value="received">پذیرش شد</option><option value="repairing">در حال تعمیر</option><option value="ready">آماده تحویل</option><option value="delivered">تحویل شد</option></select></label>
+<div class="full actions"><button class="primary" type="submit">＋ ثبت سفارش</button><button class="secondary" type="reset">پاک کردن فرم</button></div>
+</form>
+</section>
+<section class="panel">
+<div class="section-head"><div><span class="eyebrow">آخرین فعالیت‌ها</span><h2>فهرست تعمیرات</h2></div><input id="search" class="search" placeholder="جست‌وجوی مشتری یا دستگاه…"></div>
+<div id="repairs" class="repair-list"><div class="empty">هنوز سفارشی ثبت نشده است.</div></div>
+</section>
+<footer>ساخته‌شده برای تعمیرکاران حرفه‌ای · موبایل‌یار</footer>
+</main>
+<nav class="bottom-nav"><a class="active" href="#top">⌂<small>خانه</small></a><a href="#repairForm">＋<small>ثبت تعمیر</small></a><a href="#repairs">▤<small>سفارش‌ها</small></a></nav>
+<script src="./js/utils.js"></script><script src="./js/storage.js"></script><script src="./js/app.js"></script>
+</body></html>
