@@ -1,0 +1,1 @@
+window.MY={fa:n=>new Intl.NumberFormat('fa-IR').format(Number(n)||0),date:()=>new Intl.DateTimeFormat('fa-IR',{dateStyle:'full'}).format(new Date()),id:()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7),status:{received:'پذیرش شد',repairing:'در حال تعمیر',ready:'آماده تحویل',delivered:'تحویل شد'}};
