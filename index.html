@@ -238,6 +238,17 @@ label{color:#607895}.btn{background:linear-gradient(135deg,#176fe8,#3898fa);box-
 .ref-brand p{font-size:12px;margin:12px 0 0;color:#e4f4ff}
 .ref-brand img{width:58px;height:58px;border-radius:17px;object-fit:contain;filter:drop-shadow(0 5px 12px #002f8055)}
 .ref-wave{position:absolute;bottom:-44px;left:-8%;width:116%;height:78px;background:linear-gradient(180deg,#ffffff80,#dff1ff);border-radius:50% 50% 0 0;filter:blur(1px)}
+/* Animated premium blue header: slow flowing light, layered wave and soft glow */
+.ref-header{background:linear-gradient(118deg,#0877ed 0%,#0752c5 42%,#063b9b 72%,#0877ed 100%);background-size:220% 220%;animation:myBlueFlow 13s ease-in-out infinite;isolation:isolate}
+.ref-header:after{content:"";position:absolute;inset:-55% -35%;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 30% 42%,rgba(83,190,255,.32),transparent 38%),radial-gradient(ellipse at 76% 65%,rgba(12,75,210,.25),transparent 42%);animation:myBlueGlow 11s ease-in-out infinite alternate}
+.ref-wave{z-index:1;animation:myWaveDrift 9s ease-in-out infinite alternate;transform-origin:50% 100%}
+.ref-header:before{animation:myOrbit 17s linear infinite}
+@keyframes myBlueFlow{0%,100%{background-position:0% 40%}50%{background-position:100% 60%}}
+@keyframes myBlueGlow{0%{transform:translate3d(-2%,0,0) scale(.96);opacity:.55}100%{transform:translate3d(3%,2%,0) scale(1.08);opacity:1}}
+@keyframes myWaveDrift{0%{transform:translateX(-2%) scaleY(.94)}100%{transform:translateX(2%) scaleY(1.08)}}
+@keyframes myOrbit{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.ref-header,.ref-header:before,.ref-header:after,.ref-wave{animation:none!important}}
+
 .ref-welcome,.ref-panel,.ref-tip,.ref-metrics button{background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(236,247,255,.72));border:1px solid #fff;box-shadow:0 10px 24px rgba(36,119,199,.13),inset 0 1px 0 #fff;backdrop-filter:blur(18px)}
 .ref-welcome{display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:25px;margin-bottom:16px}
 .ref-welcome-icon{width:54px;height:54px;flex:none;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#22aaff,#0758d7);box-shadow:0 5px 14px #087cf055}
@@ -598,7 +609,7 @@ if(q)return;try{const f=await P.Filesystem.writeFile({path:name,data:j,directory
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([j],{type:'application/json'}));a.download=name;a.click();ok();toast('پشتیبان ذخیره شد')}
 function IM(f){if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(!Array.isArray(d.c))throw 0;D=Object.assign(D,d);save();R();toast('بازیابی شد')}catch(e){toast('فایل پشتیبان معتبر نیست')}})}
 async function RC(id){const c=id<0?{id:1001,name:'حسین زین‌الدین',phone:'09120000000',brand:'سامسونگ',dev:'A12',prob:'صفحه‌نمایش شکسته، باتری ضعیف / باد کرده',price:1500000,part:900000,dep:500000,cd:today(),due:add(3),warr:30}:D.c.find(x=>x.id==id),W=720,H0=1600,cv=document.createElement('canvas'),x=cv.getContext('2d'),FF='Vazirmatn,Tahoma,"Noto Sans Arabic",sans-serif';cv.width=W;cv.height=H0;
-const im=new Image();im.src=D.logo||'icon-512.png';await new Promise(r=>{im.onload=im.onerror=r});
+const im=new Image();im.src=D.logo||'./assets/icon.svg';await new Promise(r=>{im.onload=im.onerror=r});
 const fd=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]),ft=(s,w)=>x.font=`${w||400} ${s}px ${FF}`,
 rr=(a,b,w,h,r,f,st)=>{x.beginPath();x.roundRect?x.roundRect(a,b,w,h,r):x.rect(a,b,w,h);if(f){x.fillStyle=f;x.fill()}if(st){x.strokeStyle=st;x.lineWidth=2;x.stroke()}},
 tx=(t,px,py,s,w,col,al)=>{ft(s,w);x.fillStyle=col;x.textAlign=al||'right';x.fillText(t,px,py)},
@@ -609,7 +620,7 @@ x.fillStyle=grad(0,0,W,220);x.fillRect(0,0,W,220);
 x.save();x.beginPath();x.arc(W-94,110,58,0,7);x.clip();x.fillStyle='#fff';x.fillRect(W-152,52,116,116);try{x.drawImage(im,W-152,52,116,116)}catch(e){}x.restore();
 tx(D.shop.n||'رسید تعمیرات',W-175,84,34,800,'#fff');let hy=116;wr(D.shop.a||'',16,400,340).slice(0,2).forEach(l=>{if(l){tx(l,W-175,hy,16,400,'rgba(255,255,255,.88)');hy+=24}});if(D.shop.p)tx(D.shop.p,W-175,hy+4,17,600,'#fff');
 rr(30,58,150,104,24,'rgba(255,255,255,.2)');tx('رسید تعمیرات',105,92,15,400,'rgba(255,255,255,.9)','center');tx(fd(c.id),105,138,38,800,'#fff','center');
-let y=250;const rows=[['مشتری',c.name],['شماره تماس',c.phone],['دستگاه',dv(c)],['کار تعمیر',c.prob],['تاریخ پذیرش',jd(c.cd)]].filter(r=>r[1]).map(r=>[r[0],wr(r[1],20,700,430)]),ch=rows.reduce((a,r)=>a+26+r[1].length*30,0)+16;
+let y=250;const rows=[['مشتری',c.name],['شماره تماس',c.phone],['دستگاه',dv(c)],['IMEI',c.imei],['شماره سریال',c.serial],['وضعیت ظاهری',c.condition],['لوازم همراه',c.accessories],['کار تعمیر',c.prob],['تاریخ پذیرش',jd(c.cd)]].filter(r=>r[1]).map(r=>[r[0],wr(r[1],20,700,430)]),ch=rows.reduce((a,r)=>a+26+r[1].length*30,0)+16;
 rr(28,y,W-56,ch,26,'#f5f8fe','#e1e9f7');let ry=y+8;rows.forEach((r,i)=>{tx(r[0],W-54,ry+36,18,400,'#7a89a8');r[1].forEach((l,k)=>tx(l,W-210,ry+36+k*30,20,700,'#111b36'));ry+=26+r[1].length*30;if(i<rows.length-1){x.fillStyle='#e4ebf8';x.fillRect(54,ry-2,W-108,1.5)}});
 y+=ch+22;const bal=Math.max(c.price-c.dep,0),bw=(W-56-28)/3;
 [['مبلغ تعمیر',c.price,'#eaf2ff','#0a3fae'],['پیش‌پرداخت',c.dep,'#eaf2ff','#0a3fae'],['مانده حساب',bal,bal>0?'#ffecec':'#e4f8ee',bal>0?'#d63a3a':'#14915a']].forEach((b,i)=>{const bx=W-28-(i+1)*bw-i*14;rr(bx,y,bw,108,22,b[2]);tx(b[0],bx+bw/2,y+34,16,400,'#6b7a99','center');tx(i==2&&!bal?'تسویه شد':fa(b[1]),bx+bw/2,y+72,b[1]>=1e6?21:24,800,b[3],'center');if(b[1])tx('تومان',bx+bw/2,y+96,13,400,'#6b7a99','center')});
