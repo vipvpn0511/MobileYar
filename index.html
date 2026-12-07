@@ -323,6 +323,73 @@ main{padding:0 16px calc(124px + env(safe-area-inset-bottom));max-width:520px}
 .nav .fab{background:linear-gradient(145deg,#27a2ff,#0866e6);border-color:#fff;box-shadow:0 7px 22px #087cf066;color:#fff}
 @media(max-width:380px){.ref-header{min-height:204px;padding:28px 14px 52px}.ref-brand h1{font-size:22px}.ref-brand img{width:56px;height:56px}.ref-date-top{padding:8px 11px}.ref-market{padding:9px}.ref-market-item b{font-size:11px}.ref-market-item small{font-size:8px}.ref-market-grid{gap:5px}}
 
+/* MobileYar screenshot fidelity pass: light blue glass dashboard */
+body{background:linear-gradient(180deg,#f3faff 0%,#dff1ff 42%,#c9e5ff 100%) fixed!important;color:#071d4d}
+main{max-width:520px;padding:0 15px calc(124px + env(safe-area-inset-bottom))}
+.ref-header{margin:0 -15px 14px;min-height:238px;padding:35px 20px 70px;border-radius:0 0 58px 58px;background:linear-gradient(132deg,#0879f2 0%,#0751d2 52%,#063b9d 100%);box-shadow:0 18px 38px #0877ed3b}
+.ref-header:before{width:300px;height:300px;left:-88px;top:-185px;border-color:#a6e3ff70;box-shadow:0 0 0 18px #ffffff10,0 0 0 38px #ffffff0a}
+.ref-topline{display:flex;align-items:center;justify-content:space-between;gap:8px;direction:rtl}
+.ref-logo{width:72px;height:72px;display:grid;place-items:center;flex:none;border-radius:22px;background:linear-gradient(145deg,#65baff66,#075bd5aa);box-shadow:0 7px 22px #001c6955}
+.ref-brand{flex:1;justify-content:center;text-align:center;min-width:0}
+.ref-brand h1{font-size:27px;font-weight:950;letter-spacing:-.7px}
+.ref-brand small{font-size:14px;letter-spacing:2px}
+.ref-brand p{font-size:12px;margin:12px 0 0;color:#e8f6ff;font-weight:700}
+.ref-head-actions{display:flex;gap:8px;flex:none}
+.ref-icon{width:47px;height:47px;border-radius:50%;border:1px solid #d5eeff75;background:#ffffff24;color:#fff;backdrop-filter:blur(16px);display:grid;place-items:center}
+.ref-wave{bottom:-45px;height:92px;background:linear-gradient(180deg,#ffffffb8,#e3f3ff);border-radius:52% 52% 0 0}
+.ref-market-date{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.95fr);align-items:stretch;gap:10px;padding:12px 11px;margin:0 0 15px;border-radius:27px;background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(226,241,255,.82));border:1px solid #fff;box-shadow:0 12px 28px #2879c72a,inset 0 1px #fff;backdrop-filter:blur(22px);color:#092454}
+.ref-date-side{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:5px 8px 5px 11px;border-left:1px solid #9dbbe77a;min-width:0}
+.ref-date-line{display:flex;align-items:flex-start;gap:7px;color:#075ed5}
+.ref-date-line svg{flex:none}
+.ref-date-line b{font-size:12px;line-height:1.9;color:#092454}
+.ref-date-side>small{font-size:10px;color:#4f6c95;padding-right:28px}
+.ref-market-side{min-width:0}
+.ref-market-head{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-bottom:8px}
+.ref-market-head b{font-size:11px;color:#075acb;display:flex;align-items:center;gap:4px;white-space:nowrap}
+.ref-market-head small{font-size:8px;color:#66809f;white-space:nowrap}
+.ref-market-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.ref-market-item{border:0;border-left:1px solid #a9c5e87a;border-radius:0;padding:4px 2px;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#092454;min-width:0}
+.ref-market-item:last-child{border-left:0}
+.ref-market-symbol{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;background:#e1f0ff;color:#087cf0}
+.ref-market-symbol.gold{background:#fff0ce;color:#c58a16}
+.ref-market-symbol.euro{background:#dff8ef;color:#119b70}
+.ref-market-item small{font-size:9px;color:#35577f;white-space:nowrap}
+.ref-market-item b{font-size:11px;font-weight:950;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.ref-market-item em{font-size:8px;font-style:normal;color:#168d67;white-space:nowrap}
+.ref-welcome{padding:14px 16px;border-radius:27px;margin-bottom:15px;min-height:88px}
+.ref-welcome-icon{width:58px;height:58px}
+.ref-welcome b{font-size:16px}
+.ref-welcome small{font-size:11px;line-height:1.8}
+.ref-metrics{gap:9px;margin-bottom:16px}
+.ref-metrics button{min-height:142px;border-radius:25px;padding:13px 5px;background:linear-gradient(145deg,#ffffffed,#e4f2ffdc);box-shadow:0 9px 22px #2c83d42a,inset 0 1px #fff;border-color:#fff}
+.ref-metrics b{font-size:16px;color:#071d4d}
+.ref-metrics small{font-size:11px;color:#31557e}
+.metric-ico{width:48px;height:48px;border-radius:15px}
+.ref-panel{border-radius:27px;padding:15px;margin-bottom:15px;background:linear-gradient(145deg,#ffffffed,#e5f2ffdf);border-color:#fff;box-shadow:0 10px 24px #2c83d426,inset 0 1px #fff}
+.ref-panel-title b{font-size:16px;color:#071d4d}
+.ref-panel-title>span,.ref-panel-title button{background:#e5f2ff;color:#28547f}
+.ref-chart-values{grid-template-columns:112px minmax(0,1fr)}
+.ref-chart-values small{font-size:11px;color:#345a84}
+.ref-chart-values b{font-size:14px;color:#071d4d}
+.ref-chart-days{color:#6480a5}
+.ref-repair{border-color:#c5def5}
+.ref-device{background:linear-gradient(145deg,#d9eaff,#fff);border:1px solid #d5e8ff}
+.ref-device-name b{color:#071d4d}
+.ref-device-name small,.ref-repair-date{color:#4d6c92}
+.ref-tip{border:1px solid #fff;background:linear-gradient(145deg,#ffffffed,#e4f2ffdd);box-shadow:0 9px 22px #2c83d426,inset 0 1px #fff;border-radius:25px}
+.ref-tip b{font-size:15px}
+.nav{bottom:calc(10px + env(safe-area-inset-bottom));background:rgba(245,251,255,.88);border:1px solid #fff;box-shadow:0 12px 34px #1c6fba35;backdrop-filter:blur(24px) saturate(1.6);padding:8px 10px;min-height:78px}
+.nav button{color:#42658e}
+.nav button.on{color:#fff;background:linear-gradient(145deg,#168cff,#0868dc);box-shadow:0 7px 18px #168cff45}
+.nav .fab{background:linear-gradient(145deg,#27a2ff,#0866e6);border:3px solid white;color:white}
+html[data-t=dark] body{background:linear-gradient(180deg,#0d2b58,#07152f 45%,#030b1d) fixed!important;color:#eff6ff}
+html[data-t=dark] .ref-market-date,html[data-t=dark] .ref-welcome,html[data-t=dark] .ref-panel,html[data-t=dark] .ref-tip,html[data-t=dark] .ref-metrics button{background:linear-gradient(145deg,rgba(22,51,91,.96),rgba(8,27,56,.94));border-color:#6e9ed044;color:#eff6ff}
+html[data-t=dark] .ref-date-line b,html[data-t=dark] .ref-panel-title b,html[data-t=dark] .ref-metrics b,html[data-t=dark] .ref-chart-values b,html[data-t=dark] .ref-device-name b,html[data-t=dark] .ref-welcome b{color:#eff6ff}
+html[data-t=dark] .ref-market-item{color:#eff6ff;border-color:#ffffff20}
+html[data-t=dark] .ref-market-item small,html[data-t=dark] .ref-market-item em,html[data-t=dark] .ref-date-side>small,html[data-t=dark] .ref-welcome small,html[data-t=dark] .ref-metrics small,html[data-t=dark] .ref-chart-values small,html[data-t=dark] .ref-repair-date,html[data-t=dark] .ref-device-name small{color:#b4c8e4}
+html[data-t=dark] .nav{background:rgba(8,15,32,.88);border-color:#ffffff20}
+@media(max-width:390px){.ref-header{min-height:218px;padding:28px 13px 65px}.ref-logo,.ref-logo svg{width:60px;height:60px}.ref-brand h1{font-size:23px}.ref-brand small{font-size:12px}.ref-brand p{font-size:10px}.ref-icon{width:40px;height:40px}.ref-market-date{gap:6px;padding:9px 7px}.ref-date-side{padding:4px 5px 4px 7px}.ref-date-line b{font-size:10px}.ref-date-side>small{font-size:9px;padding-right:23px}.ref-market-head b{font-size:9px}.ref-market-head small{font-size:7px}.ref-market-item b{font-size:9px}.ref-market-item small{font-size:8px}.ref-market-symbol{width:22px;height:22px}.ref-market-grid{gap:2px}.ref-metrics button{min-height:128px}.ref-chart-values{grid-template-columns:95px minmax(0,1fr)}.ref-chart-days{padding-inline-start:95px}}
+
 </style></head><body><div id="spl" onclick="SPX()" style="position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at top,#174b91,#06122e 70%);transition:opacity .5s"></div>
 <main id="app"></main>
 <nav class="nav"><button data-v="home" onclick="G('home')"><span><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>خانه</button><button data-v="cust" onclick="G('cust')"><span><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.7-3.7a6 6 0 0 1-7.9 7.9l-6.9 6.9a2 2 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></span>تعمیرات</button><button class="fab" onclick="E(0)" aria-label="ثبت تعمیر">+</button><button data-v="rep" onclick="G('rep')"><span><svg viewBox="0 0 24 24"><path d="M4 19V9m8 10V4m8 15v-7"/></svg></span>گزارش‌ها</button><button data-v="set" onclick="G('set')"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 13a7 7 0 0 0 0-2l2-1.5-2-3.5-2.4 1a7 7 0 0 0-1.7-1L14.5 3h-5L9 6a7 7 0 0 0-1.7 1L5 6 3 9.5 5 11a7 7 0 0 0 0 2l-2 1.5L5 18l2.3-1a7 7 0 0 0 1.7 1l.5 3h5l.5-3a7 7 0 0 0 1.7-1l2.4 1 2-3.5z"/></svg></span>بیشتر</button></nav>
@@ -330,11 +397,12 @@ main{padding:0 16px calc(124px + env(safe-area-inset-bottom));max-width:520px}
 <script>
 
 const MARKET_URL='https://raw.githubusercontent.com/iran-market/iran-market.github.io/main/data/popular.json';
+let marketTimer=0,marketBusy=false;
 const marketFmt=v=>v==null?'—':(+v).toLocaleString('fa-IR',{maximumFractionDigits:0});
-function marketSet(id,item,unit){const p=document.getElementById('market-'+id),c=document.getElementById('market-'+id+'-change');if(!p||!c)return;p.textContent=item&&item.price!=null?marketFmt(item.price):'—';const pct=item&&Number.isFinite(+item.change_pct)?+item.change_pct:null;c.textContent=pct===null?unit:(pct>0?'▲ ':pct<0?'▼ ':'• ')+Math.abs(pct).toLocaleString('fa-IR',{maximumFractionDigits:2})+'٪';c.dataset.trend=pct>0?'up':pct<0?'down':'flat';}
-function marketRender(payload){const a=payload&&payload.data;if(!Array.isArray(a))throw new Error('ساختار قیمت بازار نامعتبر است');const get=k=>a.find(x=>x.symbol===k);marketSet('usd',get('USD_IRR_FREE'),'تومان');marketSet('gold',get('GOLD_18K_IRR'),'هر گرم');marketSet('eur',get('EUR_IRR_FREE'),'تومان');const stamp=payload.meta&&payload.meta.published_at;const el=document.getElementById('market-updated');if(el)el.textContent=stamp?'به‌روزرسانی: '+new Date(stamp).toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'}):'آخرین داده دریافتی';try{localStorage.setItem('mobileyar_market_cache',JSON.stringify({payload,at:Date.now()}))}catch(e){}}
-async function marketRefresh(){const el=document.getElementById('market-updated');try{const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),9000);const res=await fetch(MARKET_URL+'?v='+Math.floor(Date.now()/300000),{cache:'no-store',signal:ctrl.signal});clearTimeout(timer);if(!res.ok)throw new Error('HTTP '+res.status);marketRender(await res.json())}catch(e){if(el)el.textContent='اتصال برقرار نشد؛ آخرین قیمت ذخیره‌شده';}}
-function marketInit(){try{const cached=JSON.parse(localStorage.getItem('mobileyar_market_cache')||'null');if(cached&&cached.payload)marketRender(cached.payload)}catch(e){}marketRefresh();setInterval(marketRefresh,30*60*1000)}
+function marketSet(id,item,unit){const p=document.getElementById('market-'+id),c=document.getElementById('market-'+id+'-change');if(!p||!c)return;p.textContent=item&&item.price!=null?marketFmt(item.price):'—';const pct=item&&Number.isFinite(+item.change_pct)?+item.change_pct:null;c.textContent=item&&item.stale?'داده قدیمی':pct===null?unit:(pct>0?'▲ ':pct<0?'▼ ':'• ')+Math.abs(pct).toLocaleString('fa-IR',{maximumFractionDigits:2})+'٪';c.dataset.trend=pct>0?'up':pct<0?'down':'flat';}
+function marketRender(payload){const a=payload&&payload.data;if(!Array.isArray(a))throw new Error('ساختار قیمت بازار نامعتبر است');const get=k=>a.find(x=>x.symbol===k);marketSet('usd',get('USD_IRR_FREE'),'تومان');marketSet('gold',get('GOLD_18K_IRR'),'هر گرم');marketSet('eur',get('EUR_IRR_FREE'),'تومان');const stamp=payload.meta&&payload.meta.published_at;const el=document.getElementById('market-updated');if(el)el.textContent=stamp?'به‌روزرسانی '+new Date(stamp).toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'}):'زمان نامشخص';try{localStorage.setItem('mobileyar_market_cache',JSON.stringify({payload,at:Date.now()}))}catch(e){}}
+async function marketRefresh(){if(marketBusy)return;marketBusy=true;const el=document.getElementById('market-updated');try{const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),9000);try{const res=await fetch(MARKET_URL,{cache:'no-store',signal:ctrl.signal});if(!res.ok)throw new Error('HTTP '+res.status);marketRender(await res.json())}finally{clearTimeout(timer)}}catch(e){if(el)el.textContent='اتصال نیست؛ آخرین داده ذخیره‌شده'}finally{marketBusy=false}}
+function marketInit(){try{const cached=JSON.parse(localStorage.getItem('mobileyar_market_cache')||'null');if(cached&&cached.payload)marketRender(cached.payload)}catch(e){}if(!marketTimer){marketRefresh();marketTimer=setInterval(()=>{if(V==='home')marketRefresh()},30*60*1000)}}
 
 const $=s=>document.querySelector(s),K='mobaile_ali_v1'; // حفظ کلید قبلی برای جلوگیری از ازدست‌رفتن اطلاعات نصب‌های قبلی
 const WN=['در صورت آب‌خوردگی دستگاه، فروشگاه مسئولیتی در قبال خرابی‌های بعدی ندارد.','فروشگاه بیشتر از یک ماه تعهدی برای نگهداری تلفن شما ندارد.','با توجه به نوسانات بازار، تحویل دیرهنگام تلفن همراه به نرخ روز قطعات حساب می‌گردد.','پس از تعویض نمایشگر، تست LCD هنگام تحویل باید با حضور مشتری انجام شود.','ضربه یا دستکاری دستگاه توسط دیگران، گارانتی تعمیر را باطل می‌کند.'];
@@ -356,10 +424,10 @@ if(d>=7)n.push('⚠ '+fa(d)+' روز از آخرین پشتیبان‌گیری �
 D.c.filter(c=>!['del','can'].includes(c.st)&&c.due&&dif(c.due)>=0&&dif(c.due)<=1).forEach(c=>n.push('⏰ تحویل '+esc(c.name)+' '+(dif(c.due)?'فردا':'امروز')+' است.'));
 if(s.late)n.push('🔴 '+fa(s.late)+' دستگاه دیرکرد دارد.');if(s.rdy)n.push('🟢 '+fa(s.rdy)+' دستگاه آماده تحویل است.');if(s.debt)n.push('💰 '+fa(s.debt)+' مشتری مانده حساب دارند (جمع '+fa(s.bal)+' تومان).');return n}
 const G=v=>{if(v!='home'&&!LY.includes('v'))hp('v');else if(v=='home'&&LY.at(-1)=='v')rl('v');V=v;R();scrollTo(0,0)};
-function R(){document.documentElement.dataset.t=D.light?'light':'dark';$('#app').innerHTML=({home:H,cust:C,rep:P,set:S,pt:PT})[V]();document.querySelectorAll('.nav button[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v==V))}
+function R(){document.documentElement.dataset.t=D.light?'light':'dark';$('#app').innerHTML=({home:H,cust:C,rep:P,set:S,pt:PT})[V]();document.querySelectorAll('.nav button[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v==V));if(V==='home')marketInit()}
 const IC={ua:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>',us:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',ck:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',ok:'<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',wa:'<path d="M20 12V8H6a2 2 0 0 1 0-4h12v4"/><path d="M4 6v12a2 2 0 0 0 2 2h14v-4"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/>',tu:'<path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/>',se:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',cu:'<path d="M12 13v8"/><path d="m8 17 4-4 4 4"/><path d="M20 17.6A5 5 0 0 0 18 8h-1.3A8 8 0 1 0 4 16.3"/>',wr:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>',pk:'<path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/>',ca:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',be:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',me:'<path d="M4 7h16M4 12h16M4 17h16"/>',tr:'<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>'};
 const I=(n,s=22)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
-IC.chart='<path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 6-7"/><path d="M17 6h4v4"/>';
+IC.chart='<path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 6-7"/><path d="M17 6h4v4"/>';IC.mo='<path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/>';
 function H(){
 const s=stats(), n=notes().length, dt=new Date().toLocaleDateString('fa-IR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 const customers=new Set(D.c.map(c=>c.phone||c.name)).size;
@@ -369,13 +437,21 @@ const max=Math.max(1,...days.map(x=>x.v)), pts=days.map((x,i)=>[26+i*48,104-(x.v
 const status=c=>c.st==='del'?['تحویل شد','del']:c.st==='rdy'?['آماده تحویل','rdy']:c.st==='can'?['لغو شد','can']:['در حال تعمیر','rep'];
 return `
 <header class="ref-header">
- <div class="ref-topline"><button class="ref-icon" onclick="BL()" aria-label="اعلان‌ها">${I('be',21)}${n?'<i>'+fa(n)+'</i>':''}</button>
- <div class="ref-brand"><div><h1>موبایل‌یار</h1><small>MobileYar</small><p>مدیریت هوشمند تعمیرگاه</p></div><img src="${D.logo||'assets/icon.svg'}" alt=""></div>
- <button class="ref-icon" onclick="G('set')" aria-label="منو">${I('me',22)}</button></div>
+ <div class="ref-topline">
+  <span class="ref-logo" aria-label="لوگوی موبایل‌یار"><svg viewBox="0 0 72 72" width="72" height="72" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="5" width="42" height="62" rx="9" stroke="white" stroke-width="5"/><path d="M20 14h18M23 56h12" stroke="white" stroke-width="4" stroke-linecap="round"/><circle cx="49" cy="45" r="13" fill="#0876ec" stroke="white" stroke-width="4"/><path d="M49 36v18M40 45h18M42.5 38.5l13 13m0-13-13 13" stroke="white" stroke-width="3" stroke-linecap="round"/></svg></span>
+  <div class="ref-brand"><div><h1>موبایل‌یار</h1><small>MobileYar</small><p>— مدیریت هوشمند تعمیرگاه —</p></div></div>
+  <div class="ref-head-actions"><button class="ref-icon" onclick="BL()" aria-label="اعلان‌ها">${I('be',21)}${n?'<i>'+fa(n)+'</i>':''}</button><button class="ref-icon" onclick="D.light=!D.light;save();R()" aria-label="تغییر پوسته">${I('mo',21)}</button></div>
+ </div>
  <div class="ref-wave"></div>
 </header>
-<section class="ref-date-top"><div class="ref-date-icon">${I('ca',17)}</div><div><b>${dt}</b><small>تاریخ امروز</small></div><span class="ref-date-live">امروز</span></section>
-<section class="ref-market" aria-label="قیمت‌های بازار"><div class="ref-market-head"><b>${I('tu',17)} قیمت روز بازار</b><small id="market-updated">در حال دریافت قیمت‌ها…</small></div><div class="ref-market-grid"><button class="ref-market-item" type="button" onclick="marketRefresh()"><span class="ref-market-symbol dollar">${I('wa',19)}</span><small>دلار آزاد</small><b id="market-usd">—</b><em id="market-usd-change">تومان</em></button><button class="ref-market-item" type="button" onclick="marketRefresh()"><span class="ref-market-symbol gold">${I('tu',19)}</span><small>طلای ۱۸ عیار</small><b id="market-gold">—</b><em id="market-gold-change">هر گرم</em></button><button class="ref-market-item" type="button" onclick="marketRefresh()"><span class="ref-market-symbol euro">${I('se',19)}</span><small>یورو آزاد</small><b id="market-eur">—</b><em id="market-eur-change">تومان</em></button></div></section>
+<section class="ref-market-date" aria-label="تاریخ و قیمت بازار">
+ <div class="ref-date-side"><div class="ref-date-line">${I('ca',21)}<b>${dt}</b></div><small>روز هفته: ${new Date().toLocaleDateString('fa-IR',{weekday:'long'})}</small></div>
+ <div class="ref-market-side"><div class="ref-market-head"><b>${I('tu',17)} قیمت بازار امروز</b><small id="market-updated">در حال دریافت…</small></div><div class="ref-market-grid">
+  <button class="ref-market-item" type="button" onclick="marketRefresh()"><span class="ref-market-symbol dollar">${I('wa',19)}</span><small>دلار</small><b id="market-usd">—</b><em id="market-usd-change">تومان</em></button>
+  <button class="ref-market-item" type="button" onclick="marketRefresh()"><span class="ref-market-symbol gold">${I('tu',19)}</span><small>طلای ۱۸ عیار</small><b id="market-gold">—</b><em id="market-gold-change">هر گرم</em></button>
+  <button class="ref-market-item" type="button" onclick="marketRefresh()"><span class="ref-market-symbol euro">${I('se',19)}</span><small>یورو</small><b id="market-eur">—</b><em id="market-eur-change">تومان</em></button>
+ </div></div>
+</section>
 <section class="ref-welcome"><div class="ref-welcome-icon">${I('us',28)}</div><div><b>سلام، خوش آمدید 👋</b><small>مدیریت تعمیرات و کسب‌وکار شما با موبایل‌یار</small></div><span>‹</span></section>
 <section class="ref-metrics">
  <button onclick="G('set')"><span class="metric-ico wallet">${I('wa',27)}</span><b>${D.hide?'•••••':M(s.bal)}</b><small>مانده حساب</small></button>
