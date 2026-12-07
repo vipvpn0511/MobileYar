@@ -26,6 +26,38 @@ if(typeof baseE==='function')window.E=function(id){
  const marker='<button class="btn" onclick="SV(';if(sh.innerHTML.includes(marker))sh.innerHTML=sh.innerHTML.replace(marker,signatureUI(c)+marker);
  initSignature();
 };
+function acceptanceSmsText(c){
+ const digits=v=>String(v||'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+ const shop=typeof nm==='function'?nm():'موبایل‌یار';
+ const lines=['سلام '+c.name+' عزیز 🌹','دستگاه شما با موفقیت در تعمیرگاه '+shop+' پذیرش شد.','شماره رسید: '+c.id,'دستگاه: '+[c.brand,c.dev].filter(Boolean).join(' '),'وضعیت: پذیرش اولیه','از اعتماد شما سپاسگزاریم.'];
+ if(D.shop&&D.shop.a)lines.push('آدرس: '+D.shop.a);
+ if(D.shop&&D.shop.p)lines.push('تلفن: '+D.shop.p);
+ return lines.filter(Boolean).join('\n');
+}
+window.MY6AskAcceptanceSms=function(id){
+ const c=D.c.find(x=>x.id==id);if(!c||!c.phone)return;
+ document.getElementById('my6-sms-confirm')?.remove();
+ const overlay=document.createElement('div');overlay.id='my6-sms-confirm';
+ overlay.style.cssText='position:fixed;inset:0;z-index:100000;background:rgba(3,10,28,.76);display:flex;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(8px)';
+ const panel=document.createElement('section');panel.style.cssText='width:min(100%,440px);max-height:88vh;overflow:auto;background:var(--bg,#071936);color:var(--tx,#fff);border:1px solid var(--bd,rgba(255,255,255,.2));border-radius:22px;padding:18px;box-shadow:0 20px 70px rgba(0,0,0,.4)';
+ const title=document.createElement('h3');title.textContent='📩 پیام پذیرش برای مشتری';title.style.cssText='margin:0 0 8px;font-size:18px';
+ const info=document.createElement('p');info.textContent='برای '+c.name+' · '+c.phone+' · رسید '+c.id;info.style.cssText='font-size:13px;color:var(--mu,#9db0d6);margin:0 0 12px';
+ const hint=document.createElement('p');hint.textContent='متن پیام را در صورت نیاز ویرایش کن. با تأیید، برنامه پیامک گوشی باز می‌شود؛ ارسال نهایی را داخل برنامه پیامک انجام بده.';hint.style.cssText='font-size:12px;line-height:1.9;color:var(--mu,#9db0d6);margin:0 0 8px';
+ const area=document.createElement('textarea');area.value=acceptanceSmsText(c);area.rows=7;area.style.cssText='width:100%;resize:vertical;min-height:150px;padding:12px;border-radius:14px;border:1px solid var(--bd,rgba(255,255,255,.2));background:var(--cd,rgba(255,255,255,.08));color:var(--tx,white);font:14px/1.9 Tahoma,sans-serif;direction:rtl';
+ const actions=document.createElement('div');actions.style.cssText='display:flex;gap:8px;margin-top:12px';
+ const send=document.createElement('button');send.type='button';send.textContent='تأیید و باز کردن پیامک';send.style.cssText='flex:1;padding:12px;border:0;border-radius:12px;background:#1769e8;color:white;font: bold 14px Tahoma';
+ const cancel=document.createElement('button');cancel.type='button';cancel.textContent='فعلاً نه';cancel.style.cssText='padding:12px 16px;border:1px solid var(--bd,rgba(255,255,255,.2));border-radius:12px;background:transparent;color:var(--tx,white);font:14px Tahoma';
+ cancel.onclick=()=>overlay.remove();
+ send.onclick=()=>{
+  const number=String(c.phone||'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^0-9+]/g,'');
+  if(!number){toastSafe('شماره مشتری معتبر نیست');return}
+  const link=document.createElement('a');link.href='sms:'+number+'?body='+encodeURIComponent(area.value);link.style.display='none';document.body.appendChild(link);link.click();link.remove();overlay.remove();
+  c.smsComposerOpenedAt=new Date().toISOString();save();
+ };
+ actions.append(send,cancel);panel.append(title,info,hint,area,actions);overlay.appendChild(panel);
+ overlay.addEventListener('click',e=>{if(e.target===overlay)overlay.remove()});
+ document.body.appendChild(overlay);
+};
 const baseSV=window.SV;
 if(typeof baseSV==='function')window.SV=function(id){
  const c=id?D.c.find(x=>x.id==id):null,canvas=$('#my6-sign'),termsOk=$('#my6-terms')?.checked;
@@ -38,6 +70,7 @@ if(typeof baseSV==='function')window.SV=function(id){
  baseSV(id);if(D.c.length===oldLen&&!id)return;
  const record=id?D.c.find(x=>x.id==id):D.c[D.c.length-1];if(!record)return;
  if(signature){record.signature=signature;if(termsOk){record.termsText=terms;record.termsVersion='2026-12-07';record.termsAcceptedAt=record.termsAcceptedAt||new Date().toISOString();}}save();
+ if(!id&&record.phone)window.setTimeout(()=>window.MY6AskAcceptanceSms(record.id),350);
 };
 const baseO=window.O;
 if(typeof baseO==='function')window.O=function(id){
