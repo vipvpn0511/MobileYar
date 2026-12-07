@@ -399,7 +399,7 @@ html[data-t=dark] .nav{background:rgba(8,15,32,.88);border-color:#ffffff20}
 const MARKET_URL='https://raw.githubusercontent.com/iran-market/iran-market.github.io/main/data/popular.json';
 let marketTimer=0,marketBusy=false;
 const marketFmt=v=>v==null?'—':(+v).toLocaleString('fa-IR',{maximumFractionDigits:0});
-function marketSet(id,item,unit){const p=document.getElementById('market-'+id),c=document.getElementById('market-'+id+'-change');if(!p||!c)return;p.textContent=item&&item.price!=null?marketFmt(item.price):'—';const pct=item&&Number.isFinite(+item.change_pct)?+item.change_pct:null;c.textContent=item&&item.stale?'داده قدیمی':pct===null?unit:(pct>0?'▲ ':pct<0?'▼ ':'• ')+Math.abs(pct).toLocaleString('fa-IR',{maximumFractionDigits:2})+'٪';c.dataset.trend=pct>0?'up':pct<0?'down':'flat';}
+function marketSet(id,item,unit){const p=document.getElementById('market-'+id),c=document.getElementById('market-'+id+'-change');if(!p||!c)return;p.textContent=item&&item.price!=null?marketFmt(item.price):'—';const pct=item&&Number.isFinite(+item.change_pct)?+item.change_pct:null;const trend=pct===null?'':(pct>0?' ▲ ':pct<0?' ▼ ':' • ')+Math.abs(pct).toLocaleString('fa-IR',{maximumFractionDigits:2})+'٪';c.textContent=(item&&item.stale?'داده قدیمی':unit)+trend;c.dataset.trend=pct>0?'up':pct<0?'down':'flat';}
 function marketRender(payload){const a=payload&&payload.data;if(!Array.isArray(a))throw new Error('ساختار قیمت بازار نامعتبر است');const get=k=>a.find(x=>x.symbol===k);marketSet('usd',get('USD_IRR_FREE'),'تومان');marketSet('gold',get('GOLD_18K_IRR'),'هر گرم');marketSet('eur',get('EUR_IRR_FREE'),'تومان');const stamp=payload.meta&&payload.meta.published_at;const el=document.getElementById('market-updated');if(el)el.textContent=stamp?'به‌روزرسانی '+new Date(stamp).toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'}):'زمان نامشخص';try{localStorage.setItem('mobileyar_market_cache',JSON.stringify({payload,at:Date.now()}))}catch(e){}}
 async function marketRefresh(){if(marketBusy)return;marketBusy=true;const el=document.getElementById('market-updated');try{const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),9000);try{const res=await fetch(MARKET_URL,{cache:'no-store',signal:ctrl.signal});if(!res.ok)throw new Error('HTTP '+res.status);marketRender(await res.json())}finally{clearTimeout(timer)}}catch(e){if(el)el.textContent='اتصال نیست؛ آخرین داده ذخیره‌شده'}finally{marketBusy=false}}
 function marketInit(){try{const cached=JSON.parse(localStorage.getItem('mobileyar_market_cache')||'null');if(cached&&cached.payload)marketRender(cached.payload)}catch(e){}if(!marketTimer){marketRefresh();marketTimer=setInterval(()=>{if(V==='home')marketRefresh()},30*60*1000)}}
@@ -429,7 +429,7 @@ const IC={ua:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9
 const I=(n,s=22)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
 IC.chart='<path d="M3 3v18h18"/><path d="m7 14 4-4 4 3 6-7"/><path d="M17 6h4v4"/>';IC.mo='<path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/>';
 function H(){
-const s=stats(), n=notes().length, dt=new Date().toLocaleDateString('fa-IR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const s=stats(), n=notes().length, dt=new Date().toLocaleDateString('fa-IR',{day:'numeric',month:'long',year:'numeric'});
 const customers=new Set(D.c.map(c=>c.phone||c.name)).size;
 const latest=[...D.c].sort((a,b)=>(b.cd||'').localeCompare(a.cd||'')).slice(0,3);
 const days=Array.from({length:7},(_,i)=>{const d=iso(new Date(Date.now()-(6-i)*864e5));const rows=D.c.filter(c=>c.st==='del'&&c.dd===d);return {d,v:rows.reduce((a,c)=>a+(+c.price||0),0),p:rows.reduce((a,c)=>a+(+c.part||0),0)}});
@@ -446,12 +446,12 @@ return `
 </header>
 <section class="ref-market-date" aria-label="تاریخ و قیمت بازار">
  <div class="ref-market-side"><div class="ref-market-head"><b>${I('tu',17)} قیمت بازار امروز</b><small id="market-updated">در حال دریافت…</small></div><div class="ref-market-grid">
-  <button class="ref-market-item" type="button" onclick="marketRefresh()"><span class="ref-market-symbol dollar">${I('wa',19)}</span><small>دلار</small><b id="market-usd">—</b><em id="market-usd-change">تومان</em></button>
-  <button class="ref-market-item" type="button" onclick="marketRefresh()"><span class="ref-market-symbol gold">${I('tu',19)}</span><small>طلای ۱۸ عیار</small><b id="market-gold">—</b><em id="market-gold-change">هر گرم</em></button>
-  <button class="ref-market-item" type="button" onclick="marketRefresh()"><span class="ref-market-symbol euro">${I('se',19)}</span><small>یورو</small><b id="market-eur">—</b><em id="market-eur-change">تومان</em></button>
+  <button class="ref-market-item" type="button" onclick="marketRefresh()"><span class="ref-market-symbol dollar">$</span><small>دلار</small><b id="market-usd">—</b><em id="market-usd-change">تومان</em></button>
+  <button class="ref-market-item" type="button" onclick="marketRefresh()"><span class="ref-market-symbol gold">◆</span><small>طلای ۱۸ عیار</small><b id="market-gold">—</b><em id="market-gold-change">هر گرم</em></button>
+  <button class="ref-market-item" type="button" onclick="marketRefresh()"><span class="ref-market-symbol euro">€</span><small>یورو</small><b id="market-eur">—</b><em id="market-eur-change">تومان</em></button>
  </div></div><div class="ref-date-side"><div class="ref-date-line">${I('ca',21)}<b>${dt}</b></div><small>روز هفته: ${new Date().toLocaleDateString('fa-IR',{weekday:'long'})}</small></div></div>
 </section>
-<section class="ref-welcome"><div class="ref-welcome-icon">${I('us',28)}</div><div><b>سلام، خوش آمدید 👋</b><small>مدیریت تعمیرات و کسب‌وکار شما با موبایل‌یار</small></div><span>‹</span></section>
+<section class="ref-welcome"><div class="ref-welcome-icon">🏪</div><div><b>سلام، خوش آمدید 👋</b><small>مدیریت تعمیرات و کسب‌وکار شما با موبایل‌یار</small></div><span>‹</span></section>
 <section class="ref-metrics">
  <button onclick="G('set')"><span class="metric-ico wallet">${I('wa',27)}</span><b>${D.hide?'•••••':M(s.bal)}</b><small>مانده حساب</small></button>
  <button onclick="F='rep';G('cust')"><span class="metric-ico tool">${I('wr',27)}</span><b>${fa(s.rep)}</b><small>تعمیرات فعال</small></button>
