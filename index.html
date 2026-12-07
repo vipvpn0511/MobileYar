@@ -337,7 +337,7 @@ main{max-width:520px;padding:0 15px calc(124px + env(safe-area-inset-bottom))}
 .ref-head-actions{display:flex;gap:8px;flex:none}
 .ref-icon{width:47px;height:47px;border-radius:50%;border:1px solid #d5eeff75;background:#ffffff24;color:#fff;backdrop-filter:blur(16px);display:grid;place-items:center}
 .ref-wave{bottom:-45px;height:92px;background:linear-gradient(180deg,#ffffffb8,#e3f3ff);border-radius:52% 52% 0 0}
-.ref-market-date{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.95fr);align-items:stretch;gap:10px;padding:12px 11px;margin:0 0 15px;border-radius:27px;background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(226,241,255,.82));border:1px solid #fff;box-shadow:0 12px 28px #2879c72a,inset 0 1px #fff;backdrop-filter:blur(22px);color:#092454}
+.ref-market-date{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(0,1.05fr);align-items:stretch;gap:10px;padding:12px 11px;margin:0 0 15px;border-radius:27px;background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(226,241,255,.82));border:1px solid #fff;box-shadow:0 12px 28px #2879c72a,inset 0 1px #fff;backdrop-filter:blur(22px);color:#092454}
 .ref-date-side{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:5px 8px 5px 11px;border-left:1px solid #9dbbe77a;min-width:0}
 .ref-date-line{display:flex;align-items:flex-start;gap:7px;color:#075ed5}
 .ref-date-line svg{flex:none}
@@ -445,12 +445,11 @@ return `
  <div class="ref-wave"></div>
 </header>
 <section class="ref-market-date" aria-label="تاریخ و قیمت بازار">
- <div class="ref-date-side"><div class="ref-date-line">${I('ca',21)}<b>${dt}</b></div><small>روز هفته: ${new Date().toLocaleDateString('fa-IR',{weekday:'long'})}</small></div>
  <div class="ref-market-side"><div class="ref-market-head"><b>${I('tu',17)} قیمت بازار امروز</b><small id="market-updated">در حال دریافت…</small></div><div class="ref-market-grid">
   <button class="ref-market-item" type="button" onclick="marketRefresh()"><span class="ref-market-symbol dollar">${I('wa',19)}</span><small>دلار</small><b id="market-usd">—</b><em id="market-usd-change">تومان</em></button>
   <button class="ref-market-item" type="button" onclick="marketRefresh()"><span class="ref-market-symbol gold">${I('tu',19)}</span><small>طلای ۱۸ عیار</small><b id="market-gold">—</b><em id="market-gold-change">هر گرم</em></button>
   <button class="ref-market-item" type="button" onclick="marketRefresh()"><span class="ref-market-symbol euro">${I('se',19)}</span><small>یورو</small><b id="market-eur">—</b><em id="market-eur-change">تومان</em></button>
- </div></div>
+ </div><div class="ref-date-side"><div class="ref-date-line">${I('ca',21)}<b>${dt}</b></div><small>روز هفته: ${new Date().toLocaleDateString('fa-IR',{weekday:'long'})}</small></div></div>
 </section>
 <section class="ref-welcome"><div class="ref-welcome-icon">${I('us',28)}</div><div><b>سلام، خوش آمدید 👋</b><small>مدیریت تعمیرات و کسب‌وکار شما با موبایل‌یار</small></div><span>‹</span></section>
 <section class="ref-metrics">
