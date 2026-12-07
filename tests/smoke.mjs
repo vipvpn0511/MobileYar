@@ -10,7 +10,7 @@ const manifest = fs.readFileSync('public/manifest.webmanifest', 'utf8');
 const cloudConfig = fs.readFileSync('public/cloud-config.js', 'utf8');
 const cloudConnection = fs.readFileSync('public/cloud-connection.js', 'utf8');
 
-const inlineScripts = [...html.matchAll(/<script(?![^>]*\\bsrc=)[^>]*>([\\s\\S]*?)<\\/script>/gi)].map(m => m[1]).filter(x => x.trim());
+const inlineScripts = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)].map(m => m[1]).filter(x => x.trim());
 assert.ok(inlineScripts.length, 'inline application script must exist');
 for (const [i, code] of inlineScripts.entries()) new vm.Script(code, { filename: 'index-inline-' + i + '.js' });
 new vm.Script(enhancement, { filename: 'enhancements.js' });
@@ -24,8 +24,8 @@ assert.ok(cloudConfig.includes('sb_publishable_') && cloudConfig.includes('supab
 for (const token of ['auth/v1/signup','grant_type=password','create_shop','shop_members','ورود به حساب','ثبت‌نام و ساخت تعمیرگاه','does NOT sync']) {
   assert.ok(cloudConnection.includes(token), 'shared account flow missing: '+token);
 }
-assert.ok(!/sb_secret_[A-Za-z0-9_-]+/.test(cloudConfig) && !/service_role\\s*[:=]/i.test(cloudConfig), 'no privileged Supabase credential may be shipped to client');
-assert.ok(!/repair_records\\?/.test(cloudConnection) && !/from\\(['"]repair_records/.test(cloudConnection), 'account login must not upload repair data');
+assert.ok(!/sb_secret_[A-Za-z0-9_-]+/.test(cloudConfig) && !/service_role\s*[:=]/i.test(cloudConfig), 'no privileged Supabase credential may be shipped to client');
+assert.ok(!/repair_records\?/.test(cloudConnection) && !/from\(['"]repair_records/.test(cloudConnection), 'account login must not upload repair data');
 
 for (const token of ['mobileYarValidBackup', 'mobileYarBackupJSON', 'mobileYarHashPin', 'function INV()', 'function INMVSAVE', 'function MYLEDGEREXPORT']) {
   assert.ok(enhancement.includes(token), 'missing required feature: ' + token);
