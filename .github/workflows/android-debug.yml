@@ -2,7 +2,7 @@ name: MobileYar Android APK
 on:
   workflow_dispatch:
   push:
-    branches: [main, mobileyar/fixdesk-foundation, mobileyar/supabase-foundation, mobileyar/supabase-connectivity]
+    branches: [main, mobileyar/fixdesk-foundation, mobileyar/supabase-foundation, mobileyar/supabase-connectivity, mobileyar/shared-account-login]
 permissions:
   contents: read
 
@@ -47,7 +47,6 @@ jobs:
               image=Image.open(io.BytesIO(png)).convert("RGBA")
               image.save(folder/"ic_launcher.png")
               image.save(folder/"ic_launcher_round.png")
-          # Use the generated high-resolution bitmap icons on Android 8+ too.
           adaptive=root/"mipmap-anydpi-v26"
           for name in ("ic_launcher.xml","ic_launcher_round.xml"):
               p=adaptive/name
