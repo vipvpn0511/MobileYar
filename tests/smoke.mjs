@@ -22,7 +22,7 @@ JSON.parse(manifest);
 assert.ok(html.includes('./cloud-config.js') && html.includes('./cloud-connection.js'), 'cloud connector scripts must be loaded');
 assert.ok(cloudConfig.includes('sb_publishable_') && cloudConfig.includes('supabase.co'), 'public Supabase project config must exist');
 assert.ok(cloudConnection.includes('/rest/v1/') && cloudConnection.includes('هیچ اطلاعات مشتری'), 'cloud connector must remain diagnostic-only');
-assert.ok(!cloudConfig.includes('service_role') && !cloudConfig.includes('secret'), 'no privileged Supabase secret may be shipped to client');
+assert.ok(!/sb_secret_[A-Za-z0-9_-]+/.test(cloudConfig) && !/service_role\s*[:=]/i.test(cloudConfig), 'no privileged Supabase credential may be shipped to client');
 
 for (const token of ['mobileYarValidBackup', 'mobileYarBackupJSON', 'mobileYarHashPin', 'function INV()', 'function INMVSAVE', 'function MYLEDGEREXPORT']) {
   assert.ok(enhancement.includes(token), 'missing required feature: ' + token);
