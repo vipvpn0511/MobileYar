@@ -426,6 +426,35 @@ html[data-t=dark] .nav{background:rgba(8,15,32,.88);border-color:#ffffff20}
 #spl .splash-content i{display:block;width:52px;height:3px;border-radius:4px;background:linear-gradient(90deg,#35d5ff,#1684ff);margin-top:12px;animation:splashPulse 1.2s ease-in-out infinite}
 @keyframes splashPulse{50%{opacity:.35;transform:scaleX(.65)}}
 
+
+/* MobileYar dashboard layout pass: date first, market prices in one compact glass tile */
+.ref-date-top{display:flex;align-items:center;gap:11px;padding:10px 13px;margin:0 0 10px;border-radius:20px;background:linear-gradient(145deg,rgba(255,255,255,.91),rgba(233,245,255,.8));border:1px solid rgba(255,255,255,.98);box-shadow:0 7px 20px rgba(36,119,199,.11),inset 0 1px 0 #fff;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:#10264a;min-height:57px}
+.ref-date-icon{width:35px;height:35px;flex:none;border-radius:12px;background:#e2f1ff;color:#087cf0;display:grid;place-items:center}
+.ref-date-top>div:nth-child(2){flex:1;min-width:0}
+.ref-date-top b{display:block;font-size:12px;font-weight:850;color:#10264a}
+.ref-date-top small{display:block;color:#66809f;font-size:10px;margin-top:3px}
+.ref-date-live{font-size:10px;color:#087cf0;background:#e4f2ff;border-radius:20px;padding:6px 11px;white-space:nowrap}
+.ref-market{padding:10px 11px 11px;margin:0 0 14px;border-radius:22px;background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(231,243,255,.82));border:1px solid rgba(255,255,255,.98);box-shadow:0 9px 22px rgba(36,119,199,.12),inset 0 1px 0 #fff;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:#10264a}
+.ref-market-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.ref-market-head b{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:850;color:#075fcf;white-space:nowrap}
+.ref-market-head small{font-size:9px;color:#66809f;white-space:nowrap}
+.ref-market-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.ref-market-item{min-width:0;border:1px solid #d6e8fa;border-radius:15px;padding:8px 3px 7px;background:linear-gradient(145deg,#fbfdff,#eaf5ff);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#10264a;font-family:inherit;box-shadow:inset 0 1px #fff}
+.ref-market-item:active{transform:scale(.98)}
+.ref-market-symbol{width:25px;height:25px;border-radius:9px;display:grid;place-items:center;background:#dceeff;color:#087cf0;font-size:14px;font-weight:900}
+.ref-market-symbol.gold{background:#fff1d2;color:#bd8418}
+.ref-market-symbol.euro{background:#ddf8ed;color:#119b70}
+.ref-market-item small{font-size:9px;color:#567293;white-space:nowrap}
+.ref-market-item b{font-size:12px;font-weight:950;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.ref-market-item em{font-size:9px;font-style:normal;color:#66809f;white-space:nowrap}
+.ref-market-item em[data-trend=up]{color:#07996e}.ref-market-item em[data-trend=down]{color:#d34b65}
+html[data-t=dark] .ref-date-top,html[data-t=dark] .ref-market{background:linear-gradient(145deg,rgba(22,51,91,.96),rgba(8,27,56,.94));border-color:#6e9ed044;color:#eff6ff}
+html[data-t=dark] .ref-date-top b{color:#eff6ff}
+html[data-t=dark] .ref-date-top small,html[data-t=dark] .ref-market-head small,html[data-t=dark] .ref-market-item small,html[data-t=dark] .ref-market-item em{color:#b4c8e4}
+html[data-t=dark] .ref-market-item{background:linear-gradient(145deg,#17365e,#0c2345);border-color:#ffffff20;color:#eff6ff}
+html[data-t=dark] .ref-date-icon{background:#123d75;color:#8dc8ff}
+@media(max-width:390px){.ref-date-top{padding:8px 10px;min-height:53px}.ref-date-top b{font-size:11px}.ref-date-top small{font-size:9px}.ref-market{padding:9px}.ref-market-grid{gap:5px}.ref-market-item{padding:7px 2px}.ref-market-item b{font-size:10px}.ref-market-item small,.ref-market-item em{font-size:8px}}
+
 </style></head><body><div id="spl" onclick="SPX()" style="position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at 50% 35%,#1557ad,#071a40 66%,#040d22);transition:opacity .5s;display:grid;place-items:center"><div class="splash-content"><img src="./assets/icon.svg" alt=""><b>موبایل‌یار</b><small>مدیریت هوشمند تعمیرگاه</small><i></i></div></div>
 <main id="app"></main>
 <nav class="nav"><button data-v="home" onclick="G('home')"><span><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>خانه</button><button data-v="cust" onclick="G('cust')"><span><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.7-3.7a6 6 0 0 1-7.9 7.9l-6.9 6.9a2 2 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></span>تعمیرات</button><button class="fab" onclick="E(0)" aria-label="ثبت تعمیر">+</button><button data-v="rep" onclick="G('rep')"><span><svg viewBox="0 0 24 24"><path d="M4 19V9m8 10V4m8 15v-7"/></svg></span>گزارش‌ها</button><button data-v="set" onclick="G('set')"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 13a7 7 0 0 0 0-2l2-1.5-2-3.5-2.4 1a7 7 0 0 0-1.7-1L14.5 3h-5L9 6a7 7 0 0 0-1.7 1L5 6 3 9.5 5 11a7 7 0 0 0 0 2l-2 1.5L5 18l2.3-1a7 7 0 0 0 1.7 1l.5 3h5l.5-3a7 7 0 0 0 1.7-1l2.4 1 2-3.5z"/></svg></span>بیشتر</button></nav>
@@ -480,12 +509,18 @@ return `
  </div>
  <div class="ref-wave"></div>
 </header>
-<section class="ref-market-date" aria-label="تاریخ و قیمت بازار">
- <div class="ref-market-side"><div class="ref-market-head"><b>${I('tu',17)} قیمت بازار امروز</b><small id="market-updated">در حال دریافت…</small></div><div class="ref-market-grid">
-  <button class="ref-market-item" type="button" onclick="marketRefresh()"><span class="ref-market-symbol dollar">$</span><small>دلار</small><b id="market-usd">—</b><em id="market-usd-change">تومان</em></button>
+<section class="ref-date-top" aria-label="تاریخ امروز">
+ <div class="ref-date-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+ <div><b>${dt}</b><small>امروز · ${new Date().toLocaleDateString('fa-IR',{weekday:'long'})}</small></div>
+ <span class="ref-date-live">امروز</span>
+</section>
+<section class="ref-market" aria-label="قیمت روز بازار">
+ <div class="ref-market-head"><b><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></svg> قیمت روز بازار</b><small id="market-updated">در حال دریافت…</small></div>
+ <div class="ref-market-grid">
+  <button class="ref-market-item" type="button" onclick="marketRefresh()"><span class="ref-market-symbol dollar">$</span><small>دلار آزاد</small><b id="market-usd">—</b><em id="market-usd-change">تومان</em></button>
   <button class="ref-market-item" type="button" onclick="marketRefresh()"><span class="ref-market-symbol gold">◆</span><small>طلای ۱۸ عیار</small><b id="market-gold">—</b><em id="market-gold-change">هر گرم</em></button>
   <button class="ref-market-item" type="button" onclick="marketRefresh()"><span class="ref-market-symbol euro">€</span><small>یورو</small><b id="market-eur">—</b><em id="market-eur-change">تومان</em></button>
- </div></div><div class="ref-date-side"><div class="ref-date-line">${I('ca',21)}<b>${dt}</b></div><small>روز هفته: ${new Date().toLocaleDateString('fa-IR',{weekday:'long'})}</small></div></div>
+ </div>
 </section>
 <section class="ref-welcome"><div class="ref-welcome-icon">🏪</div><div><b>سلام، خوش آمدید 👋</b><small>مدیریت تعمیرات و کسب‌وکار شما با موبایل‌یار</small></div><span>‹</span></section>
 <section class="ref-metrics">
