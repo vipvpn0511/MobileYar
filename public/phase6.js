@@ -100,6 +100,8 @@ function my6AskSmsResult(){
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden){window.MY6SmsBackgroundSeen=true;return}if(window.MY6SmsBackgroundSeen)setTimeout(my6AskSmsResult,700)});
 window.addEventListener('focus',()=>{if(window.MY6SmsBackgroundSeen)setTimeout(my6AskSmsResult,700)});
+window.addEventListener('pagehide',()=>{if(D.pendingAcceptanceSms)window.MY6SmsBackgroundSeen=true});
+window.addEventListener('pageshow',()=>{if(window.MY6SmsBackgroundSeen)setTimeout(my6AskSmsResult,700)});
 window.MY6Check=(id,key,value)=>{const c=D.c.find(x=>x.id==id);if(!c)return;c.checks=c.checks||{};c.checks[key]=!!value;save();};
 const baseST=window.ST;
 if(typeof baseST==='function')window.ST=function(id,s){const c=D.c.find(x=>x.id==id);if(c&&s==='del'&&!c.warrantyStart){c.warrantyStart=today();c.warrantyEnd=addDays(c.warrantyStart,c.warr)}baseST(id,s)};
