@@ -1,1 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#60a5fa"/><stop offset="1" stop-color="#1e40af"/></linearGradient></defs><rect width="128" height="128" rx="30" fill="url(#g)"/><rect x="38" y="16" width="52" height="96" rx="12" fill="none" stroke="#fff" stroke-width="7"/><path d="M53 29h22M57 96h14" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M48 59h32M64 43v32" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#35b8ff"/><stop offset=".48" stop-color="#086fe8"/><stop offset="1" stop-color="#062b83"/></linearGradient>
+ <linearGradient id="screen" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#153d82"/><stop offset="1" stop-color="#071a48"/></linearGradient>
+ <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#a8d9ff"/></linearGradient>
+ <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="13"/></filter>
+</defs>
+<rect width="512" height="512" rx="112" fill="url(#bg)"/>
+<circle cx="256" cy="256" r="205" fill="#8bd8ff" opacity=".14"/>
+<circle cx="256" cy="256" r="166" fill="none" stroke="#bce8ff" stroke-opacity=".23" stroke-width="5"/>
+<rect x="106" y="58" width="222" height="394" rx="49" fill="#001b54" opacity=".42" filter="url(#shadow)"/>
+<rect x="112" y="50" width="220" height="394" rx="48" fill="url(#screen)" stroke="url(#metal)" stroke-width="17"/>
+<rect x="139" y="82" width="166" height="323" rx="27" fill="#0b2b65"/>
+<rect x="207" y="66" width="31" height="7" rx="4" fill="#d9f1ff"/>
+<circle cx="222" cy="423" r="9" fill="#c6eaff"/>
+<g transform="translate(330 318)">
+ <circle r="111" fill="#0648b4" stroke="#fff" stroke-width="15"/>
+ <path d="M-23-76h46v29c14 5 26 12 35 23l26-15 23 40-26 16a88 88 0 0 1 0 32l26 16-23 40-26-15c-9 11-21 18-35 23v29h-46v-29c-14-5-26-12-35-23l-26 15-23-40 26-16a88 88 0 0 1 0-32l-26-16 23-40 26 15c9-11 21-18 35-23z" fill="url(#metal)" transform="scale(.67)"/>
+ <circle r="26" fill="#0876e8" stroke="#dff4ff" stroke-width="9"/>
+</g>
+<path d="M66 183c-18 21-28 48-28 77M436 127c19 23 31 52 34 83" fill="none" stroke="#a9e5ff" stroke-width="10" stroke-linecap="round" opacity=".85"/>
+<circle cx="62" cy="287" r="12" fill="#7ce0ff"/><circle cx="447" cy="245" r="10" fill="#7ce0ff"/>
+</svg>
