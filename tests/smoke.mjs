@@ -10,7 +10,7 @@ const manifest = fs.readFileSync('public/manifest.webmanifest', 'utf8');
 const cloudConfig = fs.readFileSync('public/cloud-config.js', 'utf8');
 const cloudConnection = fs.readFileSync('public/cloud-connection.js', 'utf8');
 
-const inlineScripts = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)].map(m => m[1]).filter(x => x.trim());
+const inlineScripts = [...html.matchAll(/<script(?![^>]*\\bsrc=)[^>]*>([\\s\\S]*?)<\\/script>/gi)].map(m => m[1]).filter(x => x.trim());
 assert.ok(inlineScripts.length, 'inline application script must exist');
 for (const [i, code] of inlineScripts.entries()) new vm.Script(code, { filename: 'index-inline-' + i + '.js' });
 new vm.Script(enhancement, { filename: 'enhancements.js' });
@@ -21,8 +21,11 @@ assert.ok(biometric.includes('BiometricAuth'), 'native biometric module must be 
 JSON.parse(manifest);
 assert.ok(html.includes('./cloud-config.js') && html.includes('./cloud-connection.js'), 'cloud connector scripts must be loaded');
 assert.ok(cloudConfig.includes('sb_publishable_') && cloudConfig.includes('supabase.co'), 'public Supabase project config must exist');
-assert.ok(cloudConnection.includes('/rest/v1/') && cloudConnection.includes('هیچ اطلاعات مشتری'), 'cloud connector must remain diagnostic-only');
-assert.ok(!/sb_secret_[A-Za-z0-9_-]+/.test(cloudConfig) && !/service_role\s*[:=]/i.test(cloudConfig), 'no privileged Supabase credential may be shipped to client');
+for (const token of ['auth/v1/signup','grant_type=password','create_shop','shop_members','ورود به حساب','ثبت‌نام و ساخت تعمیرگاه','does NOT sync']) {
+  assert.ok(cloudConnection.includes(token), 'shared account flow missing: '+token);
+}
+assert.ok(!/sb_secret_[A-Za-z0-9_-]+/.test(cloudConfig) && !/service_role\\s*[:=]/i.test(cloudConfig), 'no privileged Supabase credential may be shipped to client');
+assert.ok(!/repair_records\\?/.test(cloudConnection) && !/from\\(['"]repair_records/.test(cloudConnection), 'account login must not upload repair data');
 
 for (const token of ['mobileYarValidBackup', 'mobileYarBackupJSON', 'mobileYarHashPin', 'function INV()', 'function INMVSAVE', 'function MYLEDGEREXPORT']) {
   assert.ok(enhancement.includes(token), 'missing required feature: ' + token);
@@ -31,4 +34,4 @@ for (const token of ['ref-date-top', 'ref-market-grid', 'myBlueFlow', './enhance
   assert.ok(html.includes(token), 'missing dashboard element: ' + token);
 }
 for (const token of ['my6-consent', 'MY6BioLogin', 'MY6Recover', 'چک‌لیست تست قبل از تحویل', 'نمایش دوباره صفحه خوش‌آمدگویی', 'MY6AskAcceptanceSms', 'تأیید و باز کردن پیامک']) assert.ok(phase6.includes(token), 'missing Phase 6 feature: ' + token);
-console.log('MobileYar smoke tests passed: syntax, manifest, inventory, backup, PIN, biometric, consent/signature, warranty, QC and acceptance SMS confirmation.');
+console.log('MobileYar smoke tests passed: syntax, manifest, shared Supabase login, shop onboarding, local-data isolation, inventory, backup, PIN, biometric, consent/signature, warranty, QC and acceptance SMS confirmation.');
