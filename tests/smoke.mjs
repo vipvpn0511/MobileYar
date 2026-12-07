@@ -22,5 +22,5 @@ for (const token of ['mobileYarValidBackup', 'mobileYarBackupJSON', 'mobileYarHa
 for (const token of ['ref-date-top', 'ref-market-grid', 'myBlueFlow', './enhancements.js']) {
   assert.ok(html.includes(token), 'missing dashboard element: ' + token);
 }
-for (const token of ['my6-consent', 'MY6BioLogin', 'MY6Recover', 'چک‌لیست تست قبل از تحویل', 'نمایش دوباره صفحه خوش‌آمدگویی']) assert.ok(phase6.includes(token), 'missing Phase 6 feature: ' + token);
-console.log('MobileYar smoke tests passed: syntax, manifest, inventory, backup, PIN, biometric, consent/signature, warranty and QC.');
+for (const token of ['my6-consent', 'MY6BioLogin', 'MY6Recover', 'چک‌لیست تست قبل از تحویل', 'نمایش دوباره صفحه خوش‌آمدگویی', 'MY6AskAcceptanceSms', 'تأیید و باز کردن پیامک']) assert.ok(phase6.includes(token), 'missing Phase 6 feature: ' + token);
+console.log('MobileYar smoke tests passed: syntax, manifest, inventory, backup, PIN, biometric, consent/signature, warranty, QC and acceptance SMS confirmation.');
