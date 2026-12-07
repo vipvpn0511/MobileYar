@@ -409,7 +409,7 @@ const WN=['در صورت آب‌خوردگی دستگاه، فروشگاه مس�
 const dv=c=>[c.brand,c.dev].filter(Boolean).join(' ');
 const DEF={c:[],n:1001,bk:Date.now(),hide:0,light:1,shop:{n:'',a:'',p:''},warn:WN.join('\n'),thx:'با تشکر از اعتماد شما 🌹',logo:'',onb:0,nf:0,tg:{t:'',c:'',on:0,last:0,reg:1,q:[]},tr:[]};
 let D=(()=>{try{const raw=localStorage.getItem(K);return Object.assign({},DEF,raw?JSON.parse(raw):{}, {shop:Object.assign({},DEF.shop,raw?((JSON.parse(raw)||{}).shop||{}):{}),tg:Object.assign({},DEF.tg,raw?((JSON.parse(raw)||{}).tg||{}):{})})}catch(e){return {...DEF}}})(),V='home',F='all',Q='',dp;
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(D));return true}catch(e){toast('فضای ذخیره‌سازی کافی نیست؛ از اطلاعات پشتیبان بگیر');return false}};if(!D.themeChoice){D.light=1;D.themeChoice=1;save()},fa=n=>(+n||0).toLocaleString('fa-IR'),M=n=>D.hide?'•••••':fa(n)+' تومان';
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(D));return true}catch(e){toast('فضای ذخیره‌سازی کافی نیست؛ از اطلاعات پشتیبان بگیر');return false}};if(!D.themeChoice){D.light=1;D.themeChoice=1;save()}const fa=n=>(+n||0).toLocaleString('fa-IR'),M=n=>D.hide?'•••••':fa(n)+' تومان';
 const esc=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const num=v=>+String(v).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[,٬\s]/g,'')||0;
 const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),today=()=>iso(new Date()),add=n=>iso(new Date(Date.now()+n*864e5));
