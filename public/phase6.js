@@ -52,7 +52,8 @@ window.MY6AskAcceptanceSms=function(id){
   const number=String(c.phone||'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[^0-9+]/g,'');
   if(!number){toastSafe('شماره مشتری معتبر نیست');return}
   const link=document.createElement('a');link.href='sms:'+number+'?body='+encodeURIComponent(area.value);link.style.display='none';document.body.appendChild(link);link.click();link.remove();overlay.remove();
-  c.smsComposerOpenedAt=new Date().toISOString();save();
+  c.smsComposerOpenedAt=new Date().toISOString();c.smsMessageText=area.value;c.smsStatus='composer_opened';c.smsStatusAt=c.smsComposerOpenedAt;
+  D.pendingAcceptanceSms={customerId:c.id,openedAt:c.smsComposerOpenedAt};save();window.MY6SmsBackgroundSeen=false;
  };
  actions.append(send,cancel);panel.append(title,info,hint,area,actions);overlay.appendChild(panel);
  overlay.addEventListener('click',e=>{if(e.target===overlay)overlay.remove()});
@@ -78,8 +79,27 @@ if(typeof baseO==='function')window.O=function(id){
  const checksHtml=checks.map(([k,label])=>'<label style="display:flex;gap:8px;align-items:center;padding:7px 0;color:var(--tx)"><input type="checkbox" style="width:19px;height:19px;margin:0" '+(c.checks&&c.checks[k]?'checked':'')+' onchange="MY6Check('+id+',\''+k+'\',this.checked)">'+label+'</label>').join('');
  const warrantyStart=c.warrantyStart||((c.st==='del'&&c.dd)?c.dd:''),warrantyEnd=c.warrantyEnd||(warrantyStart?addDays(warrantyStart,c.warr):'');
  const status=warrantyEnd?(warrantyEnd>=today()?'فعال تا ':'پایان‌یافته در ')+jd(warrantyEnd):'شروع ضمانت پس از تحویل دستگاه ثبت می‌شود';
- anchor.insertAdjacentHTML('beforebegin','<section class="nh-card" style="margin:12px 0;padding:14px"><h3 style="margin:0 0 8px">🧪 چک‌لیست تست قبل از تحویل</h3><p style="font-size:12px;color:var(--mu);margin:0 0 8px">موارد تست‌شده را علامت بزن؛ تغییرات خودکار ذخیره می‌شوند.</p>'+checksHtml+'<div class="kv"><span>وضعیت تست</span><b>'+checks.filter(([k])=>c.checks&&c.checks[k]).length+' از '+checks.length+' مورد</b></div></section><section class="nh-card" style="margin:12px 0;padding:14px"><h3 style="margin:0 0 8px">🛡️ ضمانت تعمیر</h3><div class="kv"><span>مدت ضمانت</span><b>'+fa(c.warr||0)+' روز</b></div><div class="kv"><span>وضعیت ضمانت</span><b>'+status+'</b></div>'+(warrantyStart?'<div class="kv"><span>شروع</span><b>'+jd(warrantyStart)+'</b></div>':'')+'</section>'+(c.signature?'<section class="nh-card" style="margin:12px 0;padding:14px"><h3 style="margin:0 0 8px">✍️ رضایت و امضای مشتری</h3><img src="'+c.signature+'" alt="امضای مشتری" style="width:100%;height:100px;object-fit:contain;background:#fff;border-radius:12px"><small style="color:var(--mu)">ثبت رضایت: '+(c.termsAcceptedAt?new Date(c.termsAcceptedAt).toLocaleString('fa-IR'):'—')+'</small></section>':''));
+ const smsLabels={composer_opened:'فقط برنامه پیامک باز شده',user_confirmed_sent:'ارسال‌شده با تأیید کاربر',not_sent:'ارسال نشده'};const smsInfo=c.smsStatus?'<section class="nh-card" style="margin:12px 0;padding:14px"><h3 style="margin:0 0 8px">📩 وضعیت پیامک پذیرش</h3><div class="kv"><span>وضعیت</span><b>'+smsLabels[c.smsStatus]+'</b></div><div class="kv"><span>زمان ثبت</span><b>'+new Date(c.smsStatusAt||c.smsComposerOpenedAt).toLocaleString('fa-IR')+'</b></div></section>':'';anchor.insertAdjacentHTML('beforebegin',smsInfo+'<section class="nh-card" style="margin:12px 0;padding:14px"><h3 style="margin:0 0 8px">🧪 چک‌لیست تست قبل از تحویل</h3><p style="font-size:12px;color:var(--mu);margin:0 0 8px">موارد تست‌شده را علامت بزن؛ تغییرات خودکار ذخیره می‌شوند.</p>'+checksHtml+'<div class="kv"><span>وضعیت تست</span><b>'+checks.filter(([k])=>c.checks&&c.checks[k]).length+' از '+checks.length+' مورد</b></div></section><section class="nh-card" style="margin:12px 0;padding:14px"><h3 style="margin:0 0 8px">🛡️ ضمانت تعمیر</h3><div class="kv"><span>مدت ضمانت</span><b>'+fa(c.warr||0)+' روز</b></div><div class="kv"><span>وضعیت ضمانت</span><b>'+status+'</b></div>'+(warrantyStart?'<div class="kv"><span>شروع</span><b>'+jd(warrantyStart)+'</b></div>':'')+'</section>'+(c.signature?'<section class="nh-card" style="margin:12px 0;padding:14px"><h3 style="margin:0 0 8px">✍️ رضایت و امضای مشتری</h3><img src="'+c.signature+'" alt="امضای مشتری" style="width:100%;height:100px;object-fit:contain;background:#fff;border-radius:12px"><small style="color:var(--mu)">ثبت رضایت: '+(c.termsAcceptedAt?new Date(c.termsAcceptedAt).toLocaleString('fa-IR'):'—')+'</small></section>':''));
 };
+window.MY6SmsBackgroundSeen=false;
+function my6AskSmsResult(){
+ if(!window.MY6SmsBackgroundSeen||!D.pendingAcceptanceSms||document.hidden)return;
+ const pending=D.pendingAcceptanceSms,record=D.c.find(x=>String(x.id)===String(pending.customerId));
+ if(!record){delete D.pendingAcceptanceSms;save();return}
+ if(document.getElementById('my6-sms-result'))return;
+ const overlay=document.createElement('div');overlay.id='my6-sms-result';overlay.style.cssText='position:fixed;inset:0;z-index:100001;background:rgba(3,10,28,.78);display:flex;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(8px)';
+ const panel=document.createElement('section');panel.style.cssText='width:min(100%,400px);background:var(--bg,#071936);color:var(--tx,#fff);border:1px solid var(--bd,rgba(255,255,255,.2));border-radius:20px;padding:20px;box-shadow:0 20px 70px rgba(0,0,0,.4)';
+ const title=document.createElement('h3');title.textContent='📩 نتیجه پیامک پذیرش';title.style.cssText='margin:0 0 8px;font-size:18px';
+ const info=document.createElement('p');info.textContent='برای '+record.name+' · رسید '+record.id+' پیامک باز شده بود. آیا دکمه ارسال را زدی؟';info.style.cssText='font-size:14px;line-height:1.9;color:var(--mu,#9db0d6)';
+ const note=document.createElement('small');note.textContent='این ثبت بر اساس پاسخ توست؛ برنامه امکان تشخیص تحویل پیامک را ندارد.';note.style.cssText='display:block;line-height:1.8;color:var(--mu,#9db0d6);margin:8px 0 14px';
+ const actions=document.createElement('div');actions.style.cssText='display:flex;gap:8px';
+ const yes=document.createElement('button');yes.type='button';yes.textContent='بله، ارسال کردم';yes.style.cssText='flex:1;padding:12px;border:0;border-radius:12px;background:#159568;color:white;font:bold 14px Tahoma';
+ const no=document.createElement('button');no.type='button';no.textContent='نه، ارسال نکردم';no.style.cssText='flex:1;padding:12px;border:1px solid var(--bd,rgba(255,255,255,.2));border-radius:12px;background:transparent;color:var(--tx,white);font:14px Tahoma';
+ const finish=sent=>{const now=new Date().toISOString();record.smsStatus=sent?'user_confirmed_sent':'not_sent';record.smsStatusAt=now;record.smsUserConfirmed=true;delete D.pendingAcceptanceSms;save();overlay.remove();window.MY6SmsBackgroundSeen=false;toastSafe(sent?'وضعیت «ارسال‌شده با تأیید شما» ثبت شد':'وضعیت «ارسال‌نشده» ثبت شد')};
+ yes.onclick=()=>finish(true);no.onclick=()=>finish(false);actions.append(yes,no);panel.append(title,info,note,actions);overlay.appendChild(panel);document.body.appendChild(overlay);
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){window.MY6SmsBackgroundSeen=true;return}if(window.MY6SmsBackgroundSeen)setTimeout(my6AskSmsResult,700)});
+window.addEventListener('focus',()=>{if(window.MY6SmsBackgroundSeen)setTimeout(my6AskSmsResult,700)});
 window.MY6Check=(id,key,value)=>{const c=D.c.find(x=>x.id==id);if(!c)return;c.checks=c.checks||{};c.checks[key]=!!value;save();};
 const baseST=window.ST;
 if(typeof baseST==='function')window.ST=function(id,s){const c=D.c.find(x=>x.id==id);if(c&&s==='del'&&!c.warrantyStart){c.warrantyStart=today();c.warrantyEnd=addDays(c.warrantyStart,c.warr)}baseST(id,s)};
