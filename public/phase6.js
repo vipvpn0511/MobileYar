@@ -102,6 +102,8 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){window.MY6
 window.addEventListener('focus',()=>{if(window.MY6SmsBackgroundSeen)setTimeout(my6AskSmsResult,700)});
 window.addEventListener('pagehide',()=>{if(D.pendingAcceptanceSms)window.MY6SmsBackgroundSeen=true});
 window.addEventListener('pageshow',()=>{if(window.MY6SmsBackgroundSeen)setTimeout(my6AskSmsResult,700)});
+/* Recover a pending SMS question if Android recreated the app while the SMS composer was open. */
+if(D.pendingAcceptanceSms){window.MY6SmsBackgroundSeen=true;window.setTimeout(my6AskSmsResult,900)}
 window.MY6Check=(id,key,value)=>{const c=D.c.find(x=>x.id==id);if(!c)return;c.checks=c.checks||{};c.checks[key]=!!value;save();};
 const baseST=window.ST;
 if(typeof baseST==='function')window.ST=function(id,s){const c=D.c.find(x=>x.id==id);if(c&&s==='del'&&!c.warrantyStart){c.warrantyStart=today();c.warrantyEnd=addDays(c.warrantyStart,c.warr)}baseST(id,s)};
