@@ -31,12 +31,13 @@ if(typeof baseSV==='function')window.SV=function(id){
  const c=id?D.c.find(x=>x.id==id):null,canvas=$('#my6-sign'),termsOk=$('#my6-terms')?.checked;
  if(!$('#f_name')?.value.trim())return toastSafe('نام مشتری را وارد کن');
  const imei=($('#f_imei')?.value||'').replace(/\D/g,'');if(imei&&imei.length!==15)return toastSafe('IMEI باید ۱۵ رقم باشد');
- if(!termsOk)return toastSafe('برای ثبت پذیرش، تأیید قوانین مشتری الزامی است');
- if(!sigDrawn&&!(c&&c.signature))return toastSafe('امضای مشتری را روی صفحه ثبت کن');
+ if(!id&&!termsOk)return toastSafe('برای ثبت پذیرش، تأیید قوانین مشتری الزامی است');
+ if(!id&&!sigDrawn)return toastSafe('امضای مشتری را روی صفحه ثبت کن');
+ if(sigDrawn&&!termsOk)return toastSafe('برای ثبت امضا، تأیید قوانین مشتری الزامی است');
  const signature=sigDrawn&&canvas?canvas.toDataURL('image/png'):c?.signature,oldLen=D.c.length;
  baseSV(id);if(D.c.length===oldLen&&!id)return;
  const record=id?D.c.find(x=>x.id==id):D.c[D.c.length-1];if(!record)return;
- record.signature=signature;record.termsText=terms;record.termsVersion='2026-12-07';record.termsAcceptedAt=record.termsAcceptedAt||new Date().toISOString();save();
+ if(signature){record.signature=signature;if(termsOk){record.termsText=terms;record.termsVersion='2026-12-07';record.termsAcceptedAt=record.termsAcceptedAt||new Date().toISOString();}}save();
 };
 const baseO=window.O;
 if(typeof baseO==='function')window.O=function(id){
@@ -69,7 +70,10 @@ window.MY6ToggleBio=async()=>{
 window.MY6BioLogin=async()=>{try{if(!window.MobileYarBiometricAuth)throw new Error('ماژول اثر انگشت بارگذاری نشده است');await window.MobileYarBiometricAuth.authenticate({reason:'ورود امن به موبایل‌یار',allowDeviceCredential:false,androidTitle:'ورود به موبایل‌یار',androidSubtitle:'اثر انگشت خود را تأیید کن'});$('#lk')?.remove();LF=0;window._f=0}catch(e){if(e?.code!=='userCancel')toastSafe('تأیید اثر انگشت انجام نشد؛ با رمز وارد شو')}};
 window.MY6Recover=async()=>{try{if(!window.MobileYarBiometricAuth)throw new Error('ماژول امنیتی بارگذاری نشده است');await window.MobileYarBiometricAuth.authenticate({reason:'برای بازیابی دسترسی، قفل خود گوشی را تأیید کن',allowDeviceCredential:true,androidTitle:'بازیابی دسترسی موبایل‌یار',androidSubtitle:'اثر انگشت یا رمز قفل خود گوشی'});delete D.pin;D.bio=0;save();$('#lk')?.remove();toastSafe('قفل برنامه برداشته شد؛ از تنظیمات رمز تازه بساز')}catch(e){toastSafe('بازیابی انجام نشد؛ قفل خود گوشی باید فعال باشد')}};
 function attachLockActions(){const lock=$('#lk');if(!lock||lock.dataset.my6==='1')return;lock.dataset.my6='1';const row=document.createElement('div');row.style.cssText='width:min(100%,260px);display:grid;gap:8px;margin-top:6px';if(D.bio){const b=document.createElement('button');b.className='btn s';b.textContent='👆 ورود با اثر انگشت';b.onclick=window.MY6BioLogin;row.appendChild(b)}const recovery=document.createElement('button');recovery.className='btn s';recovery.textContent='بازیابی با قفل خود گوشی';recovery.onclick=window.MY6Recover;row.appendChild(recovery);lock.appendChild(row)}
+/* Preserve legacy fallback PINs created when WebCrypto was unavailable, then upgrade them after successful login. */
+function mobileYarFallbackPin(v){return 'x'+[...String(v)].reduce((a,c)=>(a*31+c.charCodeAt(0))|0,7)}
+mobileYarVerifyPin=async function(v){const p=String(D.pin||'');if(p.startsWith('pbkdf2'+mobileYarDollar)){try{const parts=p.split(mobileYarDollar),salt=new Uint8Array(parts[2].match(/../g).map(x=>parseInt(x,16))),key=await crypto.subtle.importKey('raw',new TextEncoder().encode(v),'PBKDF2',false,['deriveBits']),bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:+parts[1],hash:'SHA-256'},key,256),actual=Array.from(new Uint8Array(bits),b=>b.toString(16).padStart(2,'0')).join('');return actual===parts[3]}catch(e){return false}}if(p.startsWith('x'))return mobileYarFallbackPin(v)===p;return await HS(v)===p};
 const baseLK=window.LK;if(typeof baseLK==='function')window.LK=function(){baseLK();attachLockActions()};
 window.addEventListener('mobileyar:biometric-ready',attachLockActions);if($('#lk'))attachLockActions();
-const baseS=window.S;if(typeof baseS==='function')window.S=function(){let html=baseS(),button='<button class="btn s" onclick="PN()">',extra='<button class="btn s" onclick="MY6ToggleBio()">👆 '+(D.bio?'خاموش کردن ورود با اثر انگشت':'فعال‌سازی اثر انگشت')+'</button><button class="btn s" onclick="D.onb=0;save();WL(1)">نمایش دوباره صفحه خوش‌آمدگویی</button>';return html.replace(button,extra+button)};
+const baseS=window.S;if(typeof baseS==='function')window.S=function(){let html=baseS(),button='<button class="btn s" onclick="PN()">',extra='<button class="btn s" onclick="MY6ToggleBio()">👆 '+(D.bio?'خاموش کردن ورود با اثر انگشت':'فعال‌سازی اثر انگشت')+'</button>';html=html.replace(button,extra+button);return html.replace('<button class="btn s" onclick="WL()">نمایش صفحه خوش‌آمدی</button>','<button class="btn s" onclick="D.onb=0;save();WL(1)">نمایش دوباره صفحه خوش‌آمدگویی</button>')};
 })();
