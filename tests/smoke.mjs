@@ -23,4 +23,5 @@ for (const token of ['ref-date-top', 'ref-market-grid', 'myBlueFlow', './enhance
   assert.ok(html.includes(token), 'missing dashboard element: ' + token);
 }
 for (const token of ['my6-consent', 'MY6BioLogin', 'MY6Recover', 'چک‌لیست تست قبل از تحویل', 'نمایش دوباره صفحه خوش‌آمدگویی', 'MY6AskAcceptanceSms', 'تأیید و باز کردن پیامک']) assert.ok(phase6.includes(token), 'missing Phase 6 feature: ' + token);
+for (const token of ['composer_opened', 'user_confirmed_sent', 'not_sent', 'smsStatusAt', 'smsUserConfirmed', 'MY6SmsBackgroundSeen', 'pagehide', 'pageshow', 'my6-sms-result', 'وضعیت پیامک پذیرش']) assert.ok(phase6.includes(token), 'missing SMS result tracking: ' + token);
 console.log('MobileYar smoke tests passed: syntax, manifest, inventory, backup, PIN, biometric, consent/signature, warranty, QC and acceptance SMS confirmation.');
