@@ -285,17 +285,63 @@ label{color:#607895}.btn{background:linear-gradient(135deg,#176fe8,#3898fa);box-
 [data-t=light] .nav .fab{background:linear-gradient(145deg,#27a2ff,#0866e6);border-color:#fff;box-shadow:0 7px 22px #087cf066;color:#fff}
 @media(max-width:380px){.nav{left:8px;right:8px;padding:6px}.nav button{font-size:9px}.nav .fab{flex-basis:54px;width:54px;height:54px;min-width:54px}}
 
+
+/* Screenshot-matched MobileYar dashboard */
+body{background:linear-gradient(180deg,#c9e8ff 0%,#e9f6ff 44%,#dceeff 100%) fixed!important;color:#10264a}
+main{padding:0 16px calc(124px + env(safe-area-inset-bottom));max-width:520px}
+.ref-header{margin:0 -16px 13px;min-height:222px;padding:34px 18px 56px;border-radius:0 0 54px 54px}
+.ref-topline{flex-direction:row-reverse}
+.ref-brand{justify-content:flex-end;text-align:right}
+.ref-brand h1{font-size:27px}
+.ref-brand img{width:66px;height:66px;border-radius:19px}
+.ref-date-top{display:flex;align-items:center;gap:10px;padding:10px 14px;margin:0 0 10px;border-radius:20px;background:rgba(255,255,255,.76);border:1px solid #fff;box-shadow:0 7px 20px rgba(36,119,199,.11),inset 0 1px 0 #fff;backdrop-filter:blur(18px);color:#10264a}
+.ref-date-icon{width:34px;height:34px;border-radius:11px;background:#e4f2ff;color:#087cf0;display:grid;place-items:center}
+.ref-date-top>div:nth-child(2){flex:1;min-width:0}
+.ref-date-top b{display:block;font-size:12px}
+.ref-date-top small{display:block;color:#66809f;font-size:10px;margin-top:2px}
+.ref-date-live{font-size:10px;color:#087cf0;background:#e4f2ff;border-radius:20px;padding:5px 10px}
+.ref-market{padding:11px 12px 12px;margin:0 0 14px;border-radius:21px;background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(236,247,255,.78));border:1px solid #fff;box-shadow:0 9px 22px rgba(36,119,199,.12),inset 0 1px 0 #fff;backdrop-filter:blur(18px);color:#10264a}
+.ref-market-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.ref-market-head b{display:flex;align-items:center;gap:6px;font-size:12px;color:#075fcf}
+.ref-market-head small{font-size:9px;color:#66809f}
+.ref-market-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.ref-market-item{min-width:0;border:1px solid #d9eaff;border-radius:14px;padding:8px 3px 7px;background:linear-gradient(145deg,#f8fcff,#eaf5ff);display:flex;flex-direction:column;align-items:center;gap:3px;color:#10264a;font-family:inherit}
+.ref-market-symbol{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:#dceeff;color:#087cf0}
+.ref-market-symbol.gold{background:#fff3d8;color:#c58a16}
+.ref-market-symbol.euro{background:#dff8ef;color:#119b70}
+.ref-market-item small{font-size:9px;color:#567293;white-space:nowrap}
+.ref-market-item b{font-size:13px;font-weight:900;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.ref-market-item em{font-size:9px;font-style:normal;color:#66809f;white-space:nowrap}
+.ref-welcome{margin-bottom:14px}
+.ref-metrics{margin-bottom:15px}
+.ref-chart{margin-bottom:14px}
+.ref-recent{margin-bottom:14px}
+.ref-tip{margin-bottom:16px}
+.nav{bottom:calc(12px + env(safe-area-inset-bottom));background:rgba(247,252,255,.84);border:1px solid rgba(255,255,255,.96);box-shadow:0 12px 34px rgba(31,105,180,.2);backdrop-filter:blur(24px) saturate(1.55)}
+.nav button{color:#56749b}
+.nav button.on{background:linear-gradient(145deg,#168cff,#0868dc);color:white;box-shadow:0 7px 18px #168cff45}
+.nav .fab{background:linear-gradient(145deg,#27a2ff,#0866e6);border-color:#fff;box-shadow:0 7px 22px #087cf066;color:#fff}
+@media(max-width:380px){.ref-header{min-height:204px;padding:28px 14px 52px}.ref-brand h1{font-size:22px}.ref-brand img{width:56px;height:56px}.ref-date-top{padding:8px 11px}.ref-market{padding:9px}.ref-market-item b{font-size:11px}.ref-market-item small{font-size:8px}.ref-market-grid{gap:5px}}
+
 </style></head><body><div id="spl" onclick="SPX()" style="position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at top,#174b91,#06122e 70%);transition:opacity .5s"></div>
 <main id="app"></main>
 <nav class="nav"><button data-v="home" onclick="G('home')"><span><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>خانه</button><button data-v="cust" onclick="G('cust')"><span><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.7-3.7a6 6 0 0 1-7.9 7.9l-6.9 6.9a2 2 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></span>تعمیرات</button><button class="fab" onclick="E(0)" aria-label="ثبت تعمیر">+</button><button data-v="rep" onclick="G('rep')"><span><svg viewBox="0 0 24 24"><path d="M4 19V9m8 10V4m8 15v-7"/></svg></span>گزارش‌ها</button><button data-v="set" onclick="G('set')"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 13a7 7 0 0 0 0-2l2-1.5-2-3.5-2.4 1a7 7 0 0 0-1.7-1L14.5 3h-5L9 6a7 7 0 0 0-1.7 1L5 6 3 9.5 5 11a7 7 0 0 0 0 2l-2 1.5L5 18l2.3-1a7 7 0 0 0 1.7 1l.5 3h5l.5-3a7 7 0 0 0 1.7-1l2.4 1 2-3.5z"/></svg></span>بیشتر</button></nav>
 <div class="bk" id="bk" onclick="X()"></div><div class="sheet" id="sh"></div><div id="toast"></div>
 <script>
+
+const MARKET_URL='https://raw.githubusercontent.com/iran-market/iran-market.github.io/main/data/popular.json';
+const marketFmt=v=>v==null?'—':(+v).toLocaleString('fa-IR',{maximumFractionDigits:0});
+function marketSet(id,item,unit){const p=document.getElementById('market-'+id),c=document.getElementById('market-'+id+'-change');if(!p||!c)return;p.textContent=item&&item.price!=null?marketFmt(item.price):'—';const pct=item&&Number.isFinite(+item.change_pct)?+item.change_pct:null;c.textContent=pct===null?unit:(pct>0?'▲ ':pct<0?'▼ ':'• ')+Math.abs(pct).toLocaleString('fa-IR',{maximumFractionDigits:2})+'٪';c.dataset.trend=pct>0?'up':pct<0?'down':'flat';}
+function marketRender(payload){const a=payload&&payload.data;if(!Array.isArray(a))throw new Error('ساختار قیمت بازار نامعتبر است');const get=k=>a.find(x=>x.symbol===k);marketSet('usd',get('USD_IRR_FREE'),'تومان');marketSet('gold',get('GOLD_18K_IRR'),'هر گرم');marketSet('eur',get('EUR_IRR_FREE'),'تومان');const stamp=payload.meta&&payload.meta.published_at;const el=document.getElementById('market-updated');if(el)el.textContent=stamp?'به‌روزرسانی: '+new Date(stamp).toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'}):'آخرین داده دریافتی';try{localStorage.setItem('mobileyar_market_cache',JSON.stringify({payload,at:Date.now()}))}catch(e){}}
+async function marketRefresh(){const el=document.getElementById('market-updated');try{const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),9000);const res=await fetch(MARKET_URL+'?v='+Math.floor(Date.now()/300000),{cache:'no-store',signal:ctrl.signal});clearTimeout(timer);if(!res.ok)throw new Error('HTTP '+res.status);marketRender(await res.json())}catch(e){if(el)el.textContent='اتصال برقرار نشد؛ آخرین قیمت ذخیره‌شده';}}
+function marketInit(){try{const cached=JSON.parse(localStorage.getItem('mobileyar_market_cache')||'null');if(cached&&cached.payload)marketRender(cached.payload)}catch(e){}marketRefresh();setInterval(marketRefresh,30*60*1000)}
+
 const $=s=>document.querySelector(s),K='mobaile_ali_v1'; // حفظ کلید قبلی برای جلوگیری از ازدست‌رفتن اطلاعات نصب‌های قبلی
 const WN=['در صورت آب‌خوردگی دستگاه، فروشگاه مسئولیتی در قبال خرابی‌های بعدی ندارد.','فروشگاه بیشتر از یک ماه تعهدی برای نگهداری تلفن شما ندارد.','با توجه به نوسانات بازار، تحویل دیرهنگام تلفن همراه به نرخ روز قطعات حساب می‌گردد.','پس از تعویض نمایشگر، تست LCD هنگام تحویل باید با حضور مشتری انجام شود.','ضربه یا دستکاری دستگاه توسط دیگران، گارانتی تعمیر را باطل می‌کند.'];
 const dv=c=>[c.brand,c.dev].filter(Boolean).join(' ');
-const DEF={c:[],n:1001,bk:Date.now(),hide:0,light:0,shop:{n:'',a:'',p:''},warn:WN.join('\n'),thx:'با تشکر از اعتماد شما 🌹',logo:'',onb:0,nf:0,tg:{t:'',c:'',on:0,last:0,reg:1,q:[]},tr:[]};
+const DEF={c:[],n:1001,bk:Date.now(),hide:0,light:1,shop:{n:'',a:'',p:''},warn:WN.join('\n'),thx:'با تشکر از اعتماد شما 🌹',logo:'',onb:0,nf:0,tg:{t:'',c:'',on:0,last:0,reg:1,q:[]},tr:[]};
 let D=(()=>{try{const raw=localStorage.getItem(K);return Object.assign({},DEF,raw?JSON.parse(raw):{}, {shop:Object.assign({},DEF.shop,raw?((JSON.parse(raw)||{}).shop||{}):{}),tg:Object.assign({},DEF.tg,raw?((JSON.parse(raw)||{}).tg||{}):{})})}catch(e){return {...DEF}}})(),V='home',F='all',Q='',dp;
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(D));return true}catch(e){toast('فضای ذخیره‌سازی کافی نیست؛ از اطلاعات پشتیبان بگیر');return false}},fa=n=>(+n||0).toLocaleString('fa-IR'),M=n=>D.hide?'•••••':fa(n)+' تومان';
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(D));return true}catch(e){toast('فضای ذخیره‌سازی کافی نیست؛ از اطلاعات پشتیبان بگیر');return false}};if(!D.themeChoice){D.light=1;D.themeChoice=1;save()},fa=n=>(+n||0).toLocaleString('fa-IR'),M=n=>D.hide?'•••••':fa(n)+' تومان';
 const esc=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const num=v=>+String(v).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[,٬\s]/g,'')||0;
 const iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),today=()=>iso(new Date()),add=n=>iso(new Date(Date.now()+n*864e5));
@@ -328,6 +374,8 @@ return `
  <button class="ref-icon" onclick="G('set')" aria-label="منو">${I('me',22)}</button></div>
  <div class="ref-wave"></div>
 </header>
+<section class="ref-date-top"><div class="ref-date-icon">${I('ca',17)}</div><div><b>${dt}</b><small>تاریخ امروز</small></div><span class="ref-date-live">امروز</span></section>
+<section class="ref-market" aria-label="قیمت‌های بازار"><div class="ref-market-head"><b>${I('tu',17)} قیمت روز بازار</b><small id="market-updated">در حال دریافت قیمت‌ها…</small></div><div class="ref-market-grid"><button class="ref-market-item" type="button" onclick="marketRefresh()"><span class="ref-market-symbol dollar">${I('wa',19)}</span><small>دلار آزاد</small><b id="market-usd">—</b><em id="market-usd-change">تومان</em></button><button class="ref-market-item" type="button" onclick="marketRefresh()"><span class="ref-market-symbol gold">${I('tu',19)}</span><small>طلای ۱۸ عیار</small><b id="market-gold">—</b><em id="market-gold-change">هر گرم</em></button><button class="ref-market-item" type="button" onclick="marketRefresh()"><span class="ref-market-symbol euro">${I('se',19)}</span><small>یورو آزاد</small><b id="market-eur">—</b><em id="market-eur-change">تومان</em></button></div></section>
 <section class="ref-welcome"><div class="ref-welcome-icon">${I('us',28)}</div><div><b>سلام، خوش آمدید 👋</b><small>مدیریت تعمیرات و کسب‌وکار شما با موبایل‌یار</small></div><span>‹</span></section>
 <section class="ref-metrics">
  <button onclick="G('set')"><span class="metric-ico wallet">${I('wa',27)}</span><b>${D.hide?'•••••':M(s.bal)}</b><small>مانده حساب</small></button>
@@ -344,7 +392,7 @@ return `
  ${latest.map(c=>{const st=status(c);return '<div class="ref-repair" onclick="O('+c.id+')"><span class="ref-device">'+I('wr',22)+'</span><div class="ref-device-name"><b>'+esc(dv(c)||'دستگاه موبایل')+'</b><small>'+esc(c.name||'مشتری')+'</small></div><small class="ref-repair-date">'+jd(c.cd)+'</small><span class="ref-status '+st[1]+'">'+st[0]+'</span></div>'}).join('')||'<p class="ref-empty">هنوز تعمیری ثبت نشده است.</p>'}
 </section>
 <section class="ref-tip"><span>💡</span><div><b>پیشنهاد هوشمند</b><small>${s.rdy?'برای '+fa(s.rdy)+' دستگاه آماده تحویل، با مشتریان تماس بگیر.':'برای افزایش درآمد، ثبت دقیق هزینه قطعات و پیگیری مشتریان را فراموش نکن.'}</small></div><span class="ref-tip-art">↗</span></section>
-<div class="ref-date">${I('ca',15)} ${dt}</div>
+
 `;
 }
 
@@ -359,7 +407,7 @@ return `<h2>گزارش سود</h2><div class="glass" style="border-radius:22px;p
 <div class="glass" style="border-radius:22px;padding:14px"><small style="color:var(--mu)">شش ماه اخیر: آبی درآمد، سبز سود</small><div class="bars">${a.map(x=>`<div><div style="flex-direction:row;align-items:flex-end;gap:3px"><i style="height:${x[1]/mx*100}%"></i><i class="p" style="height:${Math.max(0,x[2])/mx*100}%"></i></div>${x[0]}</div>`).join('')}</div></div>
 <h2 style="margin-top:16px">مانده حساب‌ها</h2>${D.c.filter(c=>c.price>c.dep).map(c=>`<div class="it" onclick="O(${c.id})"><b>${esc(c.name)}</b><span class="tag late">${M(c.price-c.dep)}</span></div>`).join('')||'<p style="color:var(--mu)">مانده‌ای وجود ندارد.</p>'}`}
 function S(){return `<h2>تنظیمات</h2>${dp?'<button class="btn" onclick="dp.prompt()">نصب برنامه روی گوشی</button>':'<p style="color:var(--mu);font-size:13px">برای نصب: منوی مرورگر ← «افزودن به صفحه اصلی» یا «Install app».</p>'}
-<button class="btn s" onclick="D.light=!D.light;save();R()">تغییر حالت روشن / تیره</button><button class="btn s" onclick="RE()">ویرایش رسید (فروشگاه، هشدارها، لوگو)</button><button class="btn s" onclick="NT(1)">${D.nf?'اعلان‌ها فعال است ✓':'فعال‌سازی اعلان‌ها'}</button><label>نام پوشه‌ی پشتیبان (داخل Documents گوشی)</label><input value="${esc(D.bf||'MobileRepair')}" onchange="D.bf=this.value;save()"><button class="btn s" onclick="BU()">ذخیره پشتیبان در پوشه</button><button class="btn s" onclick="BU(1)">ارسال پشتیبان (انتخاب مقصد: فایل‌ها، درایو، تلگرام…)</button><button class="btn s" onclick="$('#imp').click()">بازیابی از فایل پشتیبان</button><input id="imp" type="file" accept=".json" hidden onchange="IM(this.files[0])">
+<button class="btn s" onclick="D.light=!D.light;D.themeChoice=1;save();R()">تغییر حالت روشن / تیره</button><button class="btn s" onclick="RE()">ویرایش رسید (فروشگاه، هشدارها، لوگو)</button><button class="btn s" onclick="NT(1)">${D.nf?'اعلان‌ها فعال است ✓':'فعال‌سازی اعلان‌ها'}</button><label>نام پوشه‌ی پشتیبان (داخل Documents گوشی)</label><input value="${esc(D.bf||'MobileRepair')}" onchange="D.bf=this.value;save()"><button class="btn s" onclick="BU()">ذخیره پشتیبان در پوشه</button><button class="btn s" onclick="BU(1)">ارسال پشتیبان (انتخاب مقصد: فایل‌ها، درایو، تلگرام…)</button><button class="btn s" onclick="$('#imp').click()">بازیابی از فایل پشتیبان</button><input id="imp" type="file" accept=".json" hidden onchange="IM(this.files[0])">
 <button class="btn s" onclick="G('pt')">🤝 پنل همکاران (حساب و مانده)</button><button class="btn s" onclick="PN()">${D.pin?'تغییر یا حذف رمز ورود':'تنظیم رمز ورود برنامه'}</button><button class="btn s" onclick="CX()">خروجی Excel (CSV) از همه تعمیرها</button><h2 style="margin-top:18px">اتصال به تلگرام</h2><p style="color:var(--mu);font-size:13px">هر روز یک فایل پشتیبان به ربات تلگرام خودت ارسال می‌شود. تلگرام در ایران بدون فیلترشکن کار نمی‌کند. توکن فقط روی همین گوشی می‌ماند و داخل فایل پشتیبان نیست. پیام صبح و گزارش شب فقط وقتی برنامه باز شود به ربات می‌روند.</p>${fi('tt','توکن ربات',D.tg.t)}${fi('tc','شناسه‌ی چت (Chat ID)',D.tg.c)}<button class="btn" onclick="TS()">ذخیره و ارسال آزمایشی</button><button class="btn s" onclick="D.tg.on=!D.tg.on;save();R()">${D.tg.on?'پشتیبان خودکار روشن است ✓ (خاموش کن)':'روشن کردن پشتیبان خودکار'}</button><button class="btn s" onclick="D.tg.reg=D.tg.reg===0?1:0;save();R()">${D.tg.reg===0?'ارسال ثبت مشتری به تلگرام خاموش است (روشن کن)':'ارسال ثبت مشتری جدید به تلگرام روشن است ✓ (خاموش کن)'}</button><button class="btn s" onclick="D.nm=!D.nm;save();D.nf&&NT();R()">${D.nm?'پیام انگیزشی ساعت ۱۰ صبح خاموش است (روشن کن)':'پیام انگیزشی ساعت ۱۰ صبح روشن است ✓ (خاموش کن)'}</button><button class="btn s" onclick="D.nr=!D.nr;save();D.nf&&NT();R()">${D.nr?'گزارش روزانه ساعت ۱۰ شب خاموش است (روشن کن)':'گزارش روزانه ساعت ۱۰ شب روشن است ✓ (خاموش کن)'}</button><button class="btn s" onclick="D.nmt=!D.nmt;save();R()">${D.nmt?'ارسال پیام صبح از خود برنامه به ربات خاموش است (روشن کن)':'ارسال پیام صبح از خود برنامه به ربات روشن است ✓ (اگر از گیت‌هاب می‌فرستی خاموشش کن)'}</button><button class="btn s" onclick="NG()">اعلان‌ها کار نمی‌کنند؟ راهنما و اعلان آزمایشی</button>${(D.tg.q||[]).length?`<p style="color:var(--yl);font-size:13px">${fa(D.tg.q.length)} پیام در صف ارسال است؛ با اتصال اینترنت خودکار می‌رود.</p>`:''}<button class="btn s" onclick="WL()">نمایش صفحه خوش‌آمدی</button><button class="btn s" onclick="TRS()">سطل زباله (${fa((D.tr||[]).length)})</button><button class="btn s" onclick="ABT()">درباره و حریم خصوصی</button>
 <p style="color:var(--mu);font-size:13px">داده‌ها فقط روی همین گوشی ذخیره می‌شوند و برنامه آفلاین کار می‌کند. پشتیبان‌گیری هفتگی را فراموش نکن.</p>`}
 const sheet=h=>{if(!$('#sh').classList.contains('on'))hp('s');$('#sh').innerHTML=h;$('#sh').classList.add('on');$('#bk').classList.add('on')},X=()=>{const w=$('#sh').classList.contains('on');$('#sh').classList.remove('on');$('#bk').classList.remove('on');if(w)rl('s')};
@@ -566,5 +614,5 @@ function NG(){sheet(`<h2>راهنمای اعلان‌ها</h2><button class="btn
 async function NTEST(){const ln=LN();try{if(ln){const p=await ln.requestPermissions();if(p.display!='granted')return toast('اجازه اعلان داده نشد');await ln.schedule({notifications:[{id:999980,title:'موبایل‌یار',body:'اعلان آزمایشی ✓ اعلان‌ها کار می‌کنند',schedule:{at:new Date(Date.now()+1e4),allowWhileIdle:true}}]});toast('تا ۱۰ ثانیه دیگر اعلان می‌آید؛ برنامه را ببند و صبر کن')}else{if(!('Notification' in window))return toast('این مرورگر اعلان ندارد');if(Notification.permission!='granted'&&await Notification.requestPermission()!='granted')return toast('اجازه اعلان داده نشد');toast('تا ۱۰ ثانیه دیگر اعلان می‌آید');setTimeout(()=>new Notification('موبایل‌یار',{body:'اعلان آزمایشی ✓'}),1e4)}}catch(e){toast('اعلان آزمایشی ناموفق بود')}}
 
 /* First launch after the visual refresh defaults to the selected light-blue theme; user can still toggle it later. */
-if(!localStorage.getItem(K+'_theme_migrated_v2')){D.light=1;localStorage.setItem(K+'_theme_migrated_v2','1');save();R();}
+if(!localStorage.getItem(K+'_theme_migrated_v2')){D.light=1;localStorage.setItem(K+'_theme_migrated_v2','1');save();R();if(V==='home')marketInit();}
 </script></body></html>
