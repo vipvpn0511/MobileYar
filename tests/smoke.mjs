@@ -6,7 +6,7 @@ const html = fs.readFileSync('index.html', 'utf8');
 const enhancement = fs.readFileSync('public/enhancements.js', 'utf8');
 const manifest = fs.readFileSync('public/manifest.webmanifest', 'utf8');
 
-const inlineScripts = [...html.matchAll(/<script(?![^>]*\\bsrc=)[^>]*>([\\s\\S]*?)<\\/script>/gi)].map(m => m[1]).filter(x => x.trim());
+const inlineScripts = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)].map(m => m[1]).filter(x => x.trim());
 assert.ok(inlineScripts.length, 'inline application script must exist');
 for (const [i, code] of inlineScripts.entries()) new vm.Script(code, { filename: 'index-inline-' + i + '.js' });
 new vm.Script(enhancement, { filename: 'enhancements.js' });
