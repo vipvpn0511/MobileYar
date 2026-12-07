@@ -455,6 +455,17 @@ html[data-t=dark] .ref-market-item{background:linear-gradient(145deg,#17365e,#0c
 html[data-t=dark] .ref-date-icon{background:#123d75;color:#8dc8ff}
 @media(max-width:390px){.ref-date-top{padding:8px 10px;min-height:53px}.ref-date-top b{font-size:11px}.ref-date-top small{font-size:9px}.ref-market{padding:9px}.ref-market-grid{gap:5px}.ref-market-item{padding:7px 2px}.ref-market-item b{font-size:10px}.ref-market-item small,.ref-market-item em{font-size:8px}}
 
+
+/* MobileYar animated blue header — subtle ambient light, layout unchanged */
+.ref-header{background-size:190% 190%;animation:myHeaderBlueFlow 18s ease-in-out infinite alternate;isolation:isolate}
+.ref-header:before{animation:myHeaderOrbit 24s ease-in-out infinite alternate;transform-origin:center}
+.ref-header:after{content:"";position:absolute;z-index:0;inset:-35% -65%;pointer-events:none;background:radial-gradient(ellipse at 28% 42%,rgba(93,201,255,.25) 0%,rgba(93,201,255,.10) 19%,transparent 42%),radial-gradient(ellipse at 72% 62%,rgba(255,255,255,.13) 0%,transparent 35%);mix-blend-mode:screen;filter:blur(13px);animation:myHeaderLightDrift 16s ease-in-out infinite alternate}
+.ref-header .ref-topline,.ref-header .ref-wave{z-index:1}
+@keyframes myHeaderBlueFlow{0%{background-position:0% 40%}50%{background-position:100% 60%}100%{background-position:15% 50%}}
+@keyframes myHeaderOrbit{0%{transform:translate3d(-5px,0,0) rotate(-3deg)}100%{transform:translate3d(35px,24px,0) rotate(9deg)}}
+@keyframes myHeaderLightDrift{0%{transform:translate3d(-12%,2%,0) rotate(-8deg);opacity:.55}50%{opacity:.95}100%{transform:translate3d(13%,-3%,0) rotate(8deg);opacity:.65}}
+@media(prefers-reduced-motion:reduce){.ref-header,.ref-header:before,.ref-header:after{animation:none!important}.ref-header{background-position:50% 50%}}
+
 </style></head><body><div id="spl" onclick="SPX()" style="position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at 50% 35%,#1557ad,#071a40 66%,#040d22);transition:opacity .5s;display:grid;place-items:center"><div class="splash-content"><img src="./assets/icon.svg" alt=""><b>موبایل‌یار</b><small>مدیریت هوشمند تعمیرگاه</small><i></i></div></div>
 <main id="app"></main>
 <nav class="nav"><button data-v="home" onclick="G('home')"><span><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>خانه</button><button data-v="cust" onclick="G('cust')"><span><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.7-3.7a6 6 0 0 1-7.9 7.9l-6.9 6.9a2 2 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></span>تعمیرات</button><button class="fab" onclick="E(0)" aria-label="ثبت تعمیر">+</button><button data-v="rep" onclick="G('rep')"><span><svg viewBox="0 0 24 24"><path d="M4 19V9m8 10V4m8 15v-7"/></svg></span>گزارش‌ها</button><button data-v="set" onclick="G('set')"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 13a7 7 0 0 0 0-2l2-1.5-2-3.5-2.4 1a7 7 0 0 0-1.7-1L14.5 3h-5L9 6a7 7 0 0 0-1.7 1L5 6 3 9.5 5 11a7 7 0 0 0 0 2l-2 1.5L5 18l2.3-1a7 7 0 0 0 1.7 1l.5 3h5l.5-3a7 7 0 0 0 1.7-1l2.4 1 2-3.5z"/></svg></span>بیشتر</button></nav>
