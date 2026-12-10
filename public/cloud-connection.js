@@ -93,6 +93,10 @@
     toggle.textContent=mode==='signup'?'قبلاً حساب دارم؛ ورود':'حساب جدید می‌خواهم';
     button.textContent='☁️ حساب ابری';
   }
+  function publishCloudContext() {
+    window.MOBILEYAR_CLOUD_API = { api, get session(){ return session; }, get shop(){ return shopInfo; }, get user(){ return session && session.user || null; } };
+    window.dispatchEvent(new CustomEvent('mobileyar:cloud-ready', {detail:{api, shop:shopInfo, user:session && session.user || null}}));
+  }
   async function finishLogin(data) {
     if(!data.access_token||!data.user) throw new Error('ورود کامل نشد. اگر تازه ثبت‌نام کردی، ایمیلت را تأیید کن و دوباره وارد شو.');
     save(data);
@@ -121,7 +125,7 @@
   });
   toggle.addEventListener('click',()=>{mode=mode==='login'?'signup':'login';renderLoggedOut();say(mode==='signup'?'ایمیل، رمز و نام تعمیرگاه را وارد کن.':'با ایمیل و رمز قبلی وارد شو.');});
   logout.addEventListener('click',async()=>{try{if(session&&session.access_token) await fetch(ROOT+'/auth/v1/logout',{method:'POST',headers:headers(session.access_token)});}catch(_){}save(null);shopInfo=null;mode='login';renderLoggedOut();say('از حساب خارج شدی.');});
-  const show=()=>{panel.style.display='flex';if(session&&session.access_token){loadShop().then(renderLoggedIn).catch(e=>{save(null);renderLoggedOut();say('نشست قبلی معتبر نیست: '+e.message);});}else renderLoggedOut();close.focus();};
+  const show=()=>{panel.style.display='flex';if(session&&session.access_token){loadShop().then(()=>{publishCloudContext();renderLoggedIn()}).catch(e=>{save(null);renderLoggedOut();say('نشست قبلی معتبر نیست: '+e.message);});}else renderLoggedOut();close.focus();};
   const hide=()=>{panel.style.display='none';button.focus();};
   button.addEventListener('click',show);close.addEventListener('click',hide);
   panel.addEventListener('click',e=>{if(e.target===panel)hide();});
