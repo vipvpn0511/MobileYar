@@ -10,6 +10,7 @@ const manifest = fs.readFileSync('public/manifest.webmanifest', 'utf8');
 const cloudConfig = fs.readFileSync('public/cloud-config.js', 'utf8');
 const cloudConnection = fs.readFileSync('public/cloud-connection.js', 'utf8');
 const cloudSync = fs.readFileSync('public/cloud-sync.js', 'utf8');
+const cloudSyncSql = fs.readFileSync('supabase/migrations/202612100001_mobileyar_repair_sync.sql', 'utf8');
 
 const inlineScripts = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)].map(m => m[1]).filter(x => x.trim());
 assert.ok(inlineScripts.length, 'inline application script must exist');
