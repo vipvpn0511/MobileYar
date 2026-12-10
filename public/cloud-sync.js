@@ -116,33 +116,34 @@
           write(d);
         }
       } else {
+        const before = await getRows(api, shopId);
+        const beforeByUid = new Map(before.map(r => [r.local_id, r]));
         for (const x of local) {
           const key = x.record._cloud_uid;
           const now = snapshot(x.record, x.deleted);
           if (baseline.get(key) !== now) {
             x.record._cloud_updated_at = new Date().toISOString();
-            toPush.push(x);
-          }
-        }
-        if (toPush.length) await pushRows(api, toPush, d, userId, shopId);
-        const latest = await getRows(api, shopId);
-        const latestByUid = new Map(latest.map(r => [r.local_id, r]));
-        for (const r of latest) {
-          const localItem = collections(d).find(x => x.record._cloud_uid === r.local_id);
-          if (!localItem || Date.parse(r.updated_at || 0) > Date.parse(localItem.record._cloud_updated_at || 0)) {
-            if (localItem) {
-              const idx = d.c.findIndex(x => x._cloud_uid === r.local_id);
-              const tidx = d.tr.findIndex(x => x._cloud_uid === r.local_id);
+            const remoteRow = beforeByUid.get(key);
+            if (remoteRow && Date.parse(remoteRow.updated_at || 0) > Date.parse(x.record._cloud_updated_at)) {
+              const idx = d.c.findIndex(v => v._cloud_uid === key);
+              const tidx = d.tr.findIndex(v => v._cloud_uid === key);
               if (idx >= 0) d.c.splice(idx,1);
               if (tidx >= 0) d.tr.splice(tidx,1);
-            }
-            applyRemote(d, r);
+              applyRemote(d, remoteRow);
+            } else toPush.push(x);
           }
         }
-        // Keep local deletions represented as cloud tombstones; don't resurrect them.
-        for (const x of collections(d)) if (!latestByUid.has(x.record._cloud_uid)) {
-          x.record._cloud_updated_at = new Date().toISOString();
-          toPush.push(x);
+        for (const r of before) {
+          const localItem = collections(d).find(x => x.record._cloud_uid === r.local_id);
+          if (!localItem) applyRemote(d, r);
+          else if (!toPush.some(x => x.record._cloud_uid === r.local_id)
+            && Date.parse(r.updated_at || 0) > Date.parse(localItem.record._cloud_updated_at || 0)) {
+            const idx = d.c.findIndex(v => v._cloud_uid === r.local_id);
+            const tidx = d.tr.findIndex(v => v._cloud_uid === r.local_id);
+            if (idx >= 0) d.c.splice(idx,1);
+            if (tidx >= 0) d.tr.splice(tidx,1);
+            applyRemote(d, r);
+          }
         }
         if (toPush.length) await pushRows(api, toPush, d, userId, shopId);
         write(d);
