@@ -9,6 +9,7 @@ const biometric = fs.readFileSync('js/biometric.js', 'utf8');
 const manifest = fs.readFileSync('public/manifest.webmanifest', 'utf8');
 const cloudConfig = fs.readFileSync('public/cloud-config.js', 'utf8');
 const cloudConnection = fs.readFileSync('public/cloud-connection.js', 'utf8');
+const cloudSync = fs.readFileSync('public/cloud-sync.js', 'utf8');
 
 const inlineScripts = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)].map(m => m[1]).filter(x => x.trim());
 assert.ok(inlineScripts.length, 'inline application script must exist');
@@ -17,9 +18,10 @@ new vm.Script(enhancement, { filename: 'enhancements.js' });
 new vm.Script(phase6, { filename: 'phase6.js' });
 new vm.Script(cloudConfig, { filename: 'cloud-config.js' });
 new vm.Script(cloudConnection, { filename: 'cloud-connection.js' });
+new vm.Script(cloudSync, { filename: 'cloud-sync.js' });
 assert.ok(biometric.includes('BiometricAuth'), 'native biometric module must be wired');
 JSON.parse(manifest);
-assert.ok(html.includes('./cloud-config.js') && html.includes('./cloud-connection.js'), 'cloud connector scripts must be loaded');
+assert.ok(html.includes('./cloud-config.js') && html.includes('./cloud-connection.js') && html.includes('./cloud-sync.js'), 'cloud connector and sync scripts must be loaded');
 assert.ok(cloudConfig.includes('sb_publishable_') && cloudConfig.includes('supabase.co'), 'public Supabase project config must exist');
 for (const token of ["ROOT+'/auth/v1/'+path", "auth('signup'", "auth('token?grant_type=password'", 'create_shop', 'shop_members', 'ورود به حساب', 'ثبت‌نام و ساخت تعمیرگاه', 'does NOT sync']) {
   assert.ok(cloudConnection.includes(token), 'shared account flow missing: '+token);
