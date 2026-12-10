@@ -2,7 +2,7 @@ name: MobileYar Android APK
 on:
   workflow_dispatch:
   push:
-    branches: [main, mobileyar/fixdesk-foundation, mobileyar/supabase-foundation, mobileyar/supabase-connectivity, mobileyar/shared-account-login]
+    branches: [main, mobileyar/fixdesk-foundation, mobileyar/supabase-foundation, mobileyar/supabase-connectivity, mobileyar/shared-account-login, mobileyar/cloud-sync]
 permissions:
   contents: read
 
