@@ -116,8 +116,15 @@ jobs:
               }
           '''
               s=s.replace("    buildTypes {", "    "+block+"    buildTypes {",1)
-          if not re.search(r'release\s*\{[^}]*signingConfig\s+signingConfigs\.release',s,re.S):
-              s=re.sub(r'(release\s*\{)',r'\1\n            signingConfig signingConfigs.release',s,count=1)
+          if "signingConfigs {" not in s:
+              raise SystemExit("signingConfigs block was not created")
+          build_types = re.search(r'buildTypes\s*\{', s)
+          if not build_types:
+              raise SystemExit("buildTypes block not found")
+          head, tail = s[:build_types.end()], s[build_types.end():]
+          if not re.search(r'release\s*\{[^}]*signingConfig\s+signingConfigs\.release', tail, re.S):
+              tail = re.sub(r'(release\s*\{)', r'\1\n            signingConfig signingConfigs.release', tail, count=1)
+          s = head + tail
           p.write_text(s)
           PY
       - name: Build signed release APK
