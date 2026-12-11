@@ -48,7 +48,7 @@
     if(i>=0)D.reminders[i]=item;else D.reminders.push(item);
     if(!save())return;
     MYREM();
-    try { if(window.Capacitor?.Plugins?.LocalNotifications) await NT(1); else { if('Notification' in window && Notification.permission!=='granted') await Notification.requestPermission(); MYRARM(); } }
+    try { if(window.Capacitor?.Plugins?.LocalNotifications) { const p=await window.Capacitor.Plugins.LocalNotifications.requestPermissions(); if(p.display!=='granted'){toast('یادآوری ذخیره شد؛ برای اعلان سر ساعت، اجازه اعلان را فعال کن.');return;} await NT(0); } else { if('Notification' in window && Notification.permission!=='granted'){const p=await Notification.requestPermission();if(p!=='granted'){toast('یادآوری ذخیره شد؛ اما اجازه اعلان داده نشد.');return;}} MYRARM(); } }
     catch(e){toast('یادآوری ذخیره شد؛ اما فعال‌سازی اعلان ناموفق بود. مجوز اعلان را بررسی کن.');return;}
     toast('یادآوری ذخیره شد');
   };
@@ -79,6 +79,9 @@
     }catch(_){}
   }
   window.MYBellNotify=notifyBell;
+
+  const oldNotes=window.notes;
+  if(typeof oldNotes==='function')window.notes=function(){const list=oldNotes();D.reminders.filter(r=>!r.done&&r.when>Date.now()&&r.when-Date.now()<86400000).forEach(r=>list.push('⏰ یادآوری امروز: '+escText(r.title)+(r.person?' · '+escText(r.person):'')));return list;};
   const oldR=window.R;
   let previousNotes = typeof notes==='function' ? notes().join('|') : '';
   if(typeof oldR==='function')window.R=function(){const out=oldR.apply(this,arguments);let current='';try{current=notes().join('|')}catch(_){}if(current&&current!==previousNotes)notifyBell();previousNotes=current;return out;};
