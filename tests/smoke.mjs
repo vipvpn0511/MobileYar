@@ -27,7 +27,7 @@ for (const token of ["ROOT+'/auth/v1/'+path", "auth('signup'", "auth('token?gran
 assert.ok(!/sb_secret_[A-Za-z0-9_-]+/.test(cloudConfig) && !/service_role\s*[:=]/i.test(cloudConfig), 'no privileged Supabase credential may be shipped to client');
 assert.ok(!/repair_records\?/.test(cloudConnection) && !/from\(['"]repair_records/.test(cloudConnection), 'account login must not upload repair data');
 
-for (const token of ['mobileYarValidBackup', 'mobileYarBackupJSON', 'mobileYarHashPin', 'function INV()', 'function INMVSAVE', 'function MYLEDGEREXPORT']) {
+for (const token of ['mobileYarValidBackup', 'mobileYarBackupJSON', 'mobileYarHashPin', 'function INV()', 'function INMVSAVE', 'function MYLEDGEREXPORT', 'ذخیره عکس انجام نشد', 'photo rollback failed', 'اطلاعات قبلی بازیابی شد']) {
   assert.ok(enhancement.includes(token), 'missing required feature: ' + token);
 }
 for (const token of ['ref-date-top', 'ref-market-grid', 'myBlueFlow', './enhancements.js']) {
