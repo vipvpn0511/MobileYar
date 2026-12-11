@@ -33,11 +33,16 @@ jobs:
           java-version: 21
       - name: Validate signing secrets
         shell: bash
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
-          test -n "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" || (echo "Missing ANDROID_KEYSTORE_BASE64"; exit 1)
-          test -n "${{ secrets.ANDROID_KEYSTORE_PASSWORD }}" || (echo "Missing ANDROID_KEYSTORE_PASSWORD"; exit 1)
-          test -n "${{ secrets.ANDROID_KEY_ALIAS }}" || (echo "Missing ANDROID_KEY_ALIAS"; exit 1)
-          test -n "${{ secrets.ANDROID_KEY_PASSWORD }}" || (echo "Missing ANDROID_KEY_PASSWORD"; exit 1)
+          test -n "$ANDROID_KEYSTORE_BASE64" || (echo "Missing ANDROID_KEYSTORE_BASE64"; exit 1)
+          test -n "$ANDROID_KEYSTORE_PASSWORD" || (echo "Missing ANDROID_KEYSTORE_PASSWORD"; exit 1)
+          test -n "$ANDROID_KEY_ALIAS" || (echo "Missing ANDROID_KEY_ALIAS"; exit 1)
+          test -n "$ANDROID_KEY_PASSWORD" || (echo "Missing ANDROID_KEY_PASSWORD"; exit 1)
       - name: Install dependencies
         run: npm install
       - name: Run smoke tests
@@ -87,10 +92,10 @@ jobs:
           vc=os.environ["VERSION_CODE"]
           vn=os.environ["VERSION_NAME"]
           if not vc.isdigit() or int(vc)<1: raise SystemExit("Invalid version_code")
-          if not re.search(r'versionCode\\s+\\d+',s): raise SystemExit("versionCode declaration not found")
-          s=re.sub(r'versionCode\\s+\\d+',f'versionCode {vc}',s,count=1)
-          if not re.search(r'versionName\\s+["\'][^"\']+["\']',s): raise SystemExit("versionName declaration not found")
-          s=re.sub(r'versionName\\s+["\'][^"\']+["\']',f'versionName "{vn}"',s,count=1)
+          if not re.search(r'versionCode\s+\d+',s): raise SystemExit("versionCode declaration not found")
+          s=re.sub(r'versionCode\s+\d+',f'versionCode {vc}',s,count=1)
+          if not re.search(r'versionName\s+["\'][^"\']+["\']',s): raise SystemExit("versionName declaration not found")
+          s=re.sub(r'versionName\s+["\'][^"\']+["\']',f'versionName "{vn}"',s,count=1)
           if "signingConfigs {" not in s:
               block='''signingConfigs {
                   release {
@@ -102,24 +107,27 @@ jobs:
               }
           '''
               s=s.replace("    buildTypes {", "    "+block+"    buildTypes {",1)
-          if not re.search(r'release\\s*\\{[^}]*signingConfig\\s+signingConfigs\\.release',s,re.S):
-              s=re.sub(r'(release\\s*\\{)',r'\\1\\n            signingConfig signingConfigs.release',s,count=1)
+          if not re.search(r'release\s*\{[^}]*signingConfig\s+signingConfigs\.release',s,re.S):
+              s=re.sub(r'(release\s*\{)',r'\1\n            signingConfig signingConfigs.release',s,count=1)
           p.write_text(s)
           PY
-          rm -f android/app/mobileyar-release.jks
       - name: Build signed release APK
         working-directory: android
         env:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: ./gradlew assembleRelease --no-daemon
+        run: |
+          ./gradlew assembleRelease --no-daemon
+          rm -f app/mobileyar-release.jks
       - name: Verify APK signature and version
         run: |
           APK=android/app/build/outputs/apk/release/app-release.apk
           test -s "$APK"
-          $ANDROID_HOME/build-tools/*/apksigner verify --verbose "$APK"
-          $ANDROID_HOME/build-tools/*/aapt dump badging "$APK" | grep -E "package:|application-label"
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort | tail -1)
+          AAPT=$(find "$ANDROID_HOME/build-tools" -name aapt | sort | tail -1)
+          "$APKSIGNER" verify --verbose "$APK"
+          "$AAPT" dump badging "$APK" | grep -E "package:|application-label"
       - uses: actions/upload-artifact@v4
         with:
           name: mobileyar-signed-v${{ inputs.version_code }}
