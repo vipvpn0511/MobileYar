@@ -28,7 +28,7 @@ assert.ok(html.includes('./cloud-config.js') && html.includes('./cloud-connectio
 for (const token of ['MYREM', 'MYRSAVE', 'MYDEBT', 'MYBellNotify', 'localNotificationReceived']) assert.ok(experience.includes(token), 'missing reminders/notification feature: '+token);
 assert.ok(html.includes('my-reminder'), 'native notification payload must identify custom reminders');
 for (const token of ['my-quick-grid', 'MYICON(\'reminder\')', 'MYICON(\'debt\')', 'MYICON(\'partner\')', 'MYICON(\'income\')', 'MYICON(\'expense\')', 'my-bell']) assert.ok(html.includes(token), 'missing quick tile or new brand: '+token);
-assert.ok(html.includes('D.reminders') && html.includes('sound:\'default\''), 'reminders must be included in native local notification scheduling');
+assert.ok(html.includes('D.reminders') && html.includes("channelId:'mobileyar-reminders'"), 'reminders must be included in native local notification scheduling');
 assert.ok((await fs.promises.readFile('assets/icon.svg','utf8')).includes('MOBILEYAR'), 'new launcher logo must include MobileYar wordmark');
 assert.ok(cloudConfig.includes('sb_publishable_') && cloudConfig.includes('supabase.co'), 'public Supabase project config must exist');
 for (const token of ["ROOT+'/auth/v1/'+path", "auth('signup'", "auth('token?grant_type=password'", 'create_shop', 'shop_members', 'ورود به حساب', 'ثبت‌نام و ساخت تعمیرگاه', 'does NOT sync']) {
