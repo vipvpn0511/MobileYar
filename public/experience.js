@@ -15,6 +15,15 @@
     return '<svg viewBox="0 0 100 100" role="img" aria-hidden="true">'+defs+'<ellipse cx="50" cy="89" rx="35" ry="5" fill="#001b49" opacity=".16" filter="url(#s'+name+')"/>'+paths[name]+'</svg>';
   };
   window.MYICON = icon;
+  window.MYDEBT = function(){
+    const customers=D.c.filter(c=>c.st!=='can'&&(+c.price||0)>(+c.dep||0)).sort((a,b)=>(b.price-b.dep)-(a.price-a.dep));
+    const partners=(D.pt||[]).map(p=>({p,b:PBL(p)})).filter(x=>x.b>0).sort((a,b)=>b.b-a.b);
+    const customerTotal=customers.reduce((s,c)=>s+(+c.price||0)-(+c.dep||0),0);
+    const partnerTotal=partners.reduce((s,x)=>s+x.b,0);
+    const crows=customers.map(c=>'<div class="my-rem-row" onclick="O('+c.id+')"><div class="my-rem-copy"><b>'+escText(c.name)+'</b><small>#'+c.id+' · '+escText([c.brand,c.dev].filter(Boolean).join(' '))+'</small></div><b class="tag late">'+M(c.price-c.dep)+'</b></div>').join('');
+    const prows=partners.map(x=>'<div class="my-rem-row" onclick="PTDETAIL('+x.p.id+')"><div class="my-rem-copy"><b>'+escText(x.p.name)+'</b><small>حساب همکار · '+escText(x.p.phone||'بدون شماره')+'</small></div><b class="tag wt">'+M(x.b)+'</b></div>').join('');
+    sheet('<h2>بدهی و طلب‌ها</h2><div class="my-rem-summary"><b>'+fa(customers.length)+'</b><span>پرونده دارای مانده مشتری</span></div><div class="kv"><span>مانده مشتریان</span><b>'+M(customerTotal)+'</b></div><h3>مانده مشتریان</h3>'+(crows||'<p class="my-empty">مانده‌ای از مشتریان وجود ندارد.</p>')+'<h3 style="margin-top:18px">حساب همکاران</h3><div class="kv"><span>جمع مانده همکاران</span><b>'+M(partnerTotal)+'</b></div>'+(prows||'<p class="my-empty">مانده‌ای برای همکاران ثبت نشده.</p>')+'<button class="btn s" onclick="G(\'pt\')">ورود به پنل همکاران</button>');
+  };
   window.MYREM = function(){
     const rows = D.reminders.slice().sort((a,b)=>a.when-b.when);
     const pending = rows.filter(x=>!x.done);
