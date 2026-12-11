@@ -1,5 +1,8 @@
 name: MobileYar Signed Update Test
 on:
+  push:
+    branches: [mobileyar/signed-release-test]
+    paths: [signed-build-trigger.txt]
   workflow_dispatch:
     inputs:
       version_code:
