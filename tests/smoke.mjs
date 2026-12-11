@@ -27,11 +27,12 @@ for (const token of ["ROOT+'/auth/v1/'+path", "auth('signup'", "auth('token?gran
 assert.ok(!/sb_secret_[A-Za-z0-9_-]+/.test(cloudConfig) && !/service_role\s*[:=]/i.test(cloudConfig), 'no privileged Supabase credential may be shipped to client');
 assert.ok(!/repair_records\?/.test(cloudConnection) && !/from\(['"]repair_records/.test(cloudConnection), 'account login must not upload repair data');
 
-for (const token of ['mobileYarValidBackup', 'mobileYarBackupJSON', 'mobileYarHashPin', 'function INV()', 'function INMVSAVE', 'function MYLEDGEREXPORT']) {
+for (const token of ['mobileYarValidBackup', 'mobileYarBackupJSON', 'mobileYarHashPin', 'function INV()', 'function INMVSAVE', 'function MYLEDGEREXPORT', 'photo rollback failed', 'اطلاعات قبلی بازیابی شد']) {
   assert.ok(enhancement.includes(token), 'missing required feature: ' + token);
 }
 for (const token of ['ref-date-top', 'ref-market-grid', 'myBlueFlow', './enhancements.js']) {
   assert.ok(html.includes(token), 'missing dashboard element: ' + token);
 }
 for (const token of ['my6-consent', 'MY6BioLogin', 'MY6Recover', 'چک‌لیست تست قبل از تحویل', 'نمایش دوباره صفحه خوش‌آمدگویی', 'MY6AskAcceptanceSms', 'تأیید و باز کردن پیامک']) assert.ok(phase6.includes(token), 'missing Phase 6 feature: ' + token);
+assert.ok(fs.readFileSync('index.html','utf8').includes('ذخیره عکس انجام نشد'), 'IndexedDB photo writes must report failures');
 console.log('MobileYar smoke tests passed: syntax, manifest, shared Supabase login, shop onboarding, local-data isolation, inventory, backup, PIN, biometric, consent/signature, warranty, QC and acceptance SMS confirmation.');
