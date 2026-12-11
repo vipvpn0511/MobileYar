@@ -86,6 +86,7 @@
   let previousNotes = typeof notes==='function' ? notes().join('|') : '';
   if(typeof oldR==='function')window.R=function(){const out=oldR.apply(this,arguments);let current='';try{current=notes().join('|')}catch(_){}if(current&&current!==previousNotes)notifyBell();previousNotes=current;return out;};
   const ln=window.Capacitor?.Plugins?.LocalNotifications;
+  if(ln?.createChannel)ln.createChannel({id:'mobileyar-reminders',name:'یادآوری‌های موبایل‌یار',description:'یادآوری تماس‌ها و کارهای تعمیرگاه',importance:5,vibration:true,lights:true}).catch(()=>{});
   if(ln?.addListener)ln.addListener('localNotificationReceived',()=>notifyBell()).catch(()=>{});
   if(typeof window.R==='function')window.R();
   MYRARM();
