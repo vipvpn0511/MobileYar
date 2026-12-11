@@ -2,7 +2,7 @@ name: MobileYar Android APK
 on:
   workflow_dispatch:
   push:
-    branches: [main, mobileyar/fixdesk-foundation, mobileyar/supabase-foundation, mobileyar/supabase-connectivity, mobileyar/shared-account-login, mobileyar/cloud-sync]
+    branches: [main, mobileyar/fixdesk-foundation, mobileyar/supabase-foundation, mobileyar/supabase-connectivity, mobileyar/shared-account-login, mobileyar/cloud-sync, mobileyar/visual-reminders]
 permissions:
   contents: read
 
@@ -60,7 +60,7 @@ jobs:
           from pathlib import Path
           p=Path("android/app/src/main/AndroidManifest.xml")
           s=p.read_text()
-          for perm in ["android.permission.POST_NOTIFICATIONS","android.permission.RECEIVE_BOOT_COMPLETED"]:
+          for perm in ["android.permission.POST_NOTIFICATIONS","android.permission.RECEIVE_BOOT_COMPLETED","android.permission.SCHEDULE_EXACT_ALARM"]:
               tag=f'<uses-permission android:name="{perm}" />'
               if perm not in s: s=s.replace("<application",tag+"\n    <application",1)
           p.write_text(s)

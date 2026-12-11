@@ -477,6 +477,39 @@ html[data-t=dark] .ref-date-icon{background:#123d75;color:#8dc8ff}
 @keyframes myHeaderLightDrift{0%{transform:translate3d(-12%,2%,0) rotate(-8deg);opacity:.55}50%{opacity:.95}100%{transform:translate3d(13%,-3%,0) rotate(8deg);opacity:.65}}
 @media(prefers-reduced-motion:reduce){.ref-header,.ref-header:before,.ref-header:after{animation:none!important}.ref-header{background-position:50% 50%}}
 
+
+/* MobileYar compact 3D quick tiles and notification feedback */
+.ref-logo{display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:22px;width:72px;height:72px;flex:none}
+.ref-logo img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 7px 14px #0005)}
+.my-welcome-logo{display:block;width:min(64vw,245px);height:auto;max-height:34vh;object-fit:contain;margin:12px auto 18px;filter:drop-shadow(0 16px 30px #0008)}
+.my-quick{margin:12px 0 17px}
+.my-quick-head{display:flex;align-items:baseline;justify-content:space-between;margin:0 3px 9px}
+.my-quick-head b{font-size:15px}.my-quick-head small{font-size:10px;color:var(--mu)}
+.my-quick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.my-quick-card{min-width:0;min-height:96px;padding:8px 4px 9px;border-radius:18px;border:1px solid rgba(133,184,255,.28);background:linear-gradient(145deg,rgba(24,56,104,.82),rgba(8,22,49,.92));color:var(--tx);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:inherit;box-shadow:inset 0 1px 0 #ffffff20,0 6px 16px #0003;transition:transform .16s ease}
+.my-quick-card:active{transform:scale(.96)}
+.my-qicon{width:48px;height:48px;display:grid;place-items:center;filter:drop-shadow(0 5px 5px #001a4c55)}
+.my-qicon svg{width:100%;height:100%;display:block}
+.my-quick-card b{font-size:11px;font-weight:800;white-space:nowrap}
+.my-quick-card small{font-size:9px;color:var(--mu);white-space:nowrap}
+[data-t=light] .my-quick-card{background:linear-gradient(145deg,#fff,#e8f1ff);border-color:#a8c9f3;color:#17345e;box-shadow:inset 0 1px #fff,0 5px 14px #23518a18}
+[data-t=light] .my-quick-card small{color:#667c9c}
+.my-bell.my-shake{animation:myBellShake .72s ease-in-out 2;transform-origin:50% 12%}
+@keyframes myBellShake{0%,100%{transform:rotate(0)}15%,45%,75%{transform:rotate(15deg)}30%,60%,90%{transform:rotate(-15deg)}}
+.my-sheet-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.my-sheet-head h2{margin:0 0 3px}.my-sheet-head small{font-size:11px;color:var(--mu)}
+.my-close{width:36px;height:36px;border-radius:50%;border:1px solid var(--bd);background:var(--cd);color:var(--tx);font-size:23px}
+.my-rem-summary{display:flex;align-items:center;gap:8px;padding:12px 0;color:var(--mu);font-size:12px}
+.my-rem-summary b{font-size:22px;color:var(--ac)}
+.my-rem-row{display:flex;align-items:center;gap:8px;padding:12px 0;border-top:1px solid var(--bd)}
+.my-rem-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.my-rem-copy b{font-size:13px}.my-rem-copy small{font-size:10px;color:var(--mu);line-height:1.6}
+.my-rem-actions{display:flex;gap:4px}
+.my-rem-actions button{width:30px;height:30px;border-radius:10px;border:1px solid var(--bd);background:var(--cd);color:var(--tx);font-size:15px}
+.my-rem-row.is-done .my-rem-copy{text-decoration:line-through;opacity:.55}
+.my-empty{padding:18px;text-align:center;color:var(--mu);font-size:12px}
+@media(max-width:360px){.my-quick-grid{gap:6px}.my-quick-card{min-height:91px}.my-qicon{width:43px;height:43px}}
+
 </style></head><body><div id="spl" onclick="SPX()" style="position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at 50% 35%,#1557ad,#071a40 66%,#040d22);transition:opacity .5s;display:grid;place-items:center"><div class="splash-content"><img src="./assets/icon.svg" alt=""><b>موبایل‌یار</b><small>مدیریت هوشمند تعمیرگاه</small><i></i></div></div>
 <main id="app"></main>
 <nav class="nav"><button data-v="home" onclick="G('home')"><span><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>خانه</button><button data-v="cust" onclick="G('cust')"><span><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.7-3.7a6 6 0 0 1-7.9 7.9l-6.9 6.9a2 2 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></span>تعمیرات</button><button class="fab" onclick="E(0)" aria-label="ثبت تعمیر">+</button><button data-v="rep" onclick="G('rep')"><span><svg viewBox="0 0 24 24"><path d="M4 19V9m8 10V4m8 15v-7"/></svg></span>گزارش‌ها</button><button data-v="set" onclick="G('set')"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 13a7 7 0 0 0 0-2l2-1.5-2-3.5-2.4 1a7 7 0 0 0-1.7-1L14.5 3h-5L9 6a7 7 0 0 0-1.7 1L5 6 3 9.5 5 11a7 7 0 0 0 0 2l-2 1.5L5 18l2.3-1a7 7 0 0 0 1.7 1l.5 3h5l.5-3a7 7 0 0 0 1.7-1l2.4 1 2-3.5z"/></svg></span>بیشتر</button></nav>
@@ -525,9 +558,9 @@ const status=c=>c.st==='del'?['تحویل شد','del']:c.st==='rdy'?['آماده
 return `
 <header class="ref-header">
  <div class="ref-topline">
-  <span class="ref-logo" aria-label="لوگوی موبایل‌یار"><svg viewBox="0 0 72 72" width="72" height="72" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="5" width="42" height="62" rx="9" stroke="white" stroke-width="5"/><path d="M20 14h18M23 56h12" stroke="white" stroke-width="4" stroke-linecap="round"/><circle cx="49" cy="45" r="13" fill="#0876ec" stroke="white" stroke-width="4"/><path d="M49 36v18M40 45h18M42.5 38.5l13 13m0-13-13 13" stroke="white" stroke-width="3" stroke-linecap="round"/></svg></span>
+  <span class="ref-logo" aria-label="لوگوی موبایل‌یار"><img src="./assets/icon.svg" alt="MobileYar"></span>
   <div class="ref-brand"><div><h1>موبایل‌یار</h1><small>MobileYar</small><p>— مدیریت هوشمند تعمیرگاه —</p></div></div>
-  <div class="ref-head-actions"><button class="ref-icon" onclick="BL()" aria-label="اعلان‌ها">${I('be',21)}${n?'<i>'+fa(n)+'</i>':''}</button><button class="ref-icon" onclick="D.light=!D.light;save();R()" aria-label="تغییر پوسته">${I('mo',21)}</button></div>
+  <div class="ref-head-actions"><button class="ref-icon my-bell" onclick="BL()" aria-label="اعلان‌ها">${I('be',21)}${n?'<i>'+fa(n)+'</i>':''}</button><button class="ref-icon" onclick="D.light=!D.light;save();R()" aria-label="تغییر پوسته">${I('mo',21)}</button></div>
  </div>
  <div class="ref-wave"></div>
 </header>
@@ -549,6 +582,16 @@ return `
  <button onclick="G('set')"><span class="metric-ico wallet">${I('wa',27)}</span><b>${D.hide?'•••••':M(s.bal)}</b><small>مانده حساب</small></button>
  <button onclick="F='rep';G('cust')"><span class="metric-ico tool">${I('wr',27)}</span><b>${fa(s.rep)}</b><small>تعمیرات فعال</small></button>
  <button onclick="F='all';G('cust')"><span class="metric-ico people">${I('us',27)}</span><b>${fa(customers)}</b><small>مشتری کل</small></button>
+</section>
+<section class="my-quick">
+ <div class="my-quick-head"><b>دسترسی سریع</b><small>ابزارهای روزانه</small></div>
+ <div class="my-quick-grid">
+  <button class="my-quick-card" onclick="MYREM()"><span class="my-qicon">${MYICON('reminder')}</span><b>یادآوری</b><small>تماس و قرارها</small></button>
+  <button class="my-quick-card" onclick="MYDEBT()"><span class="my-qicon">${MYICON('debt')}</span><b>بدهی و طلب</b><small>مانده حساب‌ها</small></button>
+  <button class="my-quick-card" onclick="G('pt')"><span class="my-qicon">${MYICON('partner')}</span><b>همکار</b><small>تسویه و پیگیری</small></button>
+  <button class="my-quick-card" onclick="FL('income')"><span class="my-qicon">${MYICON('income')}</span><b>ثبت درآمد</b><small>دریافتی جدید</small></button>
+  <button class="my-quick-card" onclick="FL('expense')"><span class="my-qicon">${MYICON('expense')}</span><b>ثبت هزینه</b><small>مخارج روزانه</small></button>
+ </div>
 </section>
 <section class="ref-panel ref-chart">
  <div class="ref-panel-title"><b>${I('chart',21)} آمار این هفته</b><span>درآمد تحویل‌شده</span></div>
@@ -650,26 +693,7 @@ o.className=n==1?'w1':'';
 o.innerHTML=n==1?`<div class="welcome-art">
  <div class="welcome-orbit orbit-a"></div><div class="welcome-orbit orbit-b"></div>
  <div class="welcome-glow"></div>
- <svg id="rb" viewBox="0 0 320 320" role="img" aria-label="نشان موبایل‌یار">
-  <defs>
-   <linearGradient id="phoneGlass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#a9d8ff"/></linearGradient>
-   <linearGradient id="phoneBlue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#36b5ff"/><stop offset=".55" stop-color="#0878f9"/><stop offset="1" stop-color="#0643b8"/></linearGradient>
-   <linearGradient id="gearBlue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#a8d7ff"/></linearGradient>
-   <filter id="logoShadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
-  </defs>
-  <circle cx="160" cy="158" r="118" fill="#148cff" opacity=".18" filter="url(#logoShadow)"/>
-  <rect x="83" y="39" width="128" height="238" rx="27" fill="url(#phoneBlue)" stroke="url(#phoneGlass)" stroke-width="8"/>
-  <rect x="96" y="54" width="102" height="196" rx="16" fill="#09265d" opacity=".88"/>
-  <rect x="132" y="45" width="30" height="5" rx="2.5" fill="#d9efff"/>
-  <circle cx="147" cy="263" r="6" fill="#d9efff"/>
-  <g transform="translate(204 193)">
-   <circle r="61" fill="#0755cb" stroke="#fff" stroke-width="8"/>
-   <path d="M-9-43h18v17a29 29 0 0 1 13 8l15-8 9 16-14 10a30 30 0 0 1 0 15l14 10-9 16-15-8a29 29 0 0 1-13 8v17H-9V41a29 29 0 0 1-13-8l-15 8-9-16 14-10a30 30 0 0 1 0-15l-14-10 9-16 15 8a29 29 0 0 1 13-8z" fill="url(#gearBlue)" transform="scale(.68)"/>
-   <circle r="13" fill="#0878e8" stroke="#0a55b8" stroke-width="4"/>
-  </g>
-  <path d="M54 111c-15 14-23 32-23 52M266 89c13 15 21 34 22 54" stroke="#7ed5ff" stroke-width="5" stroke-linecap="round" opacity=".85"/>
-  <circle cx="39" cy="179" r="5" fill="#70d5ff"/><circle cx="279" cy="161" r="5" fill="#70d5ff"/>
- </svg>
+ <img class="my-welcome-logo" src="./assets/icon.svg" alt="لوگوی موبایل‌یار">
  <span class="welcome-spark spark-one">✦</span><span class="welcome-spark spark-two">✧</span>
 </div>
 <div class="pn">
@@ -729,7 +753,7 @@ else{const pv=iso(new Date(new Date(c.due+'T12:00:00').getTime()-864e5)),y=tm(pv
 if(y>now)o.push({id:k+1,title:'فردا موعد تحویل',body:`فردا موعد تحویل ${n} است`,schedule:{at:y,allowWhileIdle:true}});
 const dd=d9>now?d9:(c.due==td&&d17>now?d17:null);if(dd)o.push({id:k,title:'موعد تحویل',body:`امروز موعد تحویل ${n} است`,schedule:{at:dd,allowWhileIdle:true}})}});if(!D.nm)o.push({id:999990,title:'☀️ پیام صبحگاهی',body:MQ(iso(nx(10))),schedule:{at:nx(10),every:'day',allowWhileIdle:true}});
 if(!D.nr)o.push({id:999991,title:'📊 گزارش امروز',body:DR(td).short,schedule:{at:nx(22),every:'day',allowWhileIdle:true}});
-return o}
+(D.reminders||[]).filter(r=>!r.done&&r.when>Date.now()).forEach(r=>o.push({id:r.nid||Math.floor(1000000000+Math.random()*1000000000),title:'یادآوری موبایل‌یار',body:[r.title,r.person].filter(Boolean).join(' · '),schedule:{at:new Date(r.when),allowWhileIdle:true},channelId:'mobileyar-reminders',extra:{type:'my-reminder',rid:r.id}}));return o}
 const N2=s=>String(s||'').replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'');
 const HS=async s=>window.crypto&&crypto.subtle?[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('fd:'+s)))].map(b=>b.toString(16).padStart(2,'0')).join(''):'x'+[...s].reduce((a,c)=>(a*31+c.charCodeAt(0))|0,7);
 let LF=0;function LK(){if(!D.pin||$('#lk'))return;const o=document.createElement('div');o.id='lk';o.style.cssText='position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;background:radial-gradient(120% 60% at 50% 0,#1d3a6c,#070b18 70%);color:#fff';
@@ -818,4 +842,4 @@ async function NTEST(){const ln=LN();try{if(ln){const p=await ln.requestPermissi
 
 /* First launch after the visual refresh defaults to the selected light-blue theme; user can still toggle it later. */
 if(!localStorage.getItem(K+'_theme_migrated_v2')){D.light=1;localStorage.setItem(K+'_theme_migrated_v2','1');save();R();if(V==='home')marketInit();}
-</script><script src="./enhancements.js"></script><script src="./phase6.js"></script><script src="./cloud-config.js"></script><script src="./cloud-connection.js"></script><script src="./cloud-sync.js"></script><script type="module" src="./js/biometric.js"></script></body></html>
+</script><script src="./enhancements.js"></script><script src="./phase6.js"></script><script src="./cloud-config.js"></script><script src="./cloud-connection.js"></script><script src="./cloud-sync.js"></script><script src="./experience.js"></script><script type="module" src="./js/biometric.js"></script></body></html>
