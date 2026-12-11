@@ -10,6 +10,7 @@ const manifest = fs.readFileSync('public/manifest.webmanifest', 'utf8');
 const cloudConfig = fs.readFileSync('public/cloud-config.js', 'utf8');
 const cloudConnection = fs.readFileSync('public/cloud-connection.js', 'utf8');
 const cloudSync = fs.readFileSync('public/cloud-sync.js', 'utf8');
+const experience = fs.readFileSync('public/experience.js', 'utf8');
 const cloudSyncSql = fs.readFileSync('supabase/migrations/202612100001_mobileyar_repair_sync.sql', 'utf8');
 
 const inlineScripts = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)].map(m => m[1]).filter(x => x.trim());
@@ -20,9 +21,14 @@ new vm.Script(phase6, { filename: 'phase6.js' });
 new vm.Script(cloudConfig, { filename: 'cloud-config.js' });
 new vm.Script(cloudConnection, { filename: 'cloud-connection.js' });
 new vm.Script(cloudSync, { filename: 'cloud-sync.js' });
+new vm.Script(experience, { filename: 'experience.js' });
 assert.ok(biometric.includes('BiometricAuth'), 'native biometric module must be wired');
 JSON.parse(manifest);
-assert.ok(html.includes('./cloud-config.js') && html.includes('./cloud-connection.js') && html.includes('./cloud-sync.js'), 'cloud connector and sync scripts must be loaded');
+assert.ok(html.includes('./cloud-config.js') && html.includes('./cloud-connection.js') && html.includes('./cloud-sync.js') && html.includes('./experience.js'), 'cloud connector, sync and experience scripts must be loaded');
+for (const token of ['MYREM', 'MYRSAVE', 'MYDEBT', 'MYBellNotify', 'localNotificationReceived', 'my-reminder']) assert.ok(experience.includes(token), 'missing reminders/notification feature: '+token);
+for (const token of ['my-quick-grid', 'MYICON(\'reminder\')', 'MYICON(\'debt\')', 'MYICON(\'partner\')', 'MYICON(\'income\')', 'MYICON(\'expense\')', 'my-bell', 'MOBILEYAR']) assert.ok(html.includes(token), 'missing quick tile or new brand: '+token);
+assert.ok(html.includes('D.reminders') && html.includes('sound:\'default\''), 'reminders must be included in native local notification scheduling');
+assert.ok((await fs.promises.readFile('assets/icon.svg','utf8')).includes('MOBILEYAR'), 'new launcher logo must include MobileYar wordmark');
 assert.ok(cloudConfig.includes('sb_publishable_') && cloudConfig.includes('supabase.co'), 'public Supabase project config must exist');
 for (const token of ["ROOT+'/auth/v1/'+path", "auth('signup'", "auth('token?grant_type=password'", 'create_shop', 'shop_members', 'ورود به حساب', 'ثبت‌نام و ساخت تعمیرگاه', 'does NOT sync']) {
   assert.ok(cloudConnection.includes(token), 'shared account flow missing: '+token);
