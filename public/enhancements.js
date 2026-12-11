@@ -19,7 +19,34 @@ if(typeof P0==='function')P=function(){return P0()+RPC()+FINUI()};
 async function mobileYarBackupJSON(){const o=JSON.parse(bkj()),photos={};for(const c of [...(o.c||[]),...(o.tr||[])]){const p=await PG(c.id);if(p&&p.length)photos[c.id]=p;}o.photos=photos;o.backupVersion=2;o.exportedAt=new Date().toISOString();return JSON.stringify(o);}
 function mobileYarValidBackup(d){return !!d&&typeof d==='object'&&!Array.isArray(d)&&Array.isArray(d.c)&&d.c.length<50000&&d.c.every(c=>c&&Number.isFinite(+c.id)&&typeof c.name==='string'&&c.name.trim()&&(!c.price||Number.isFinite(+c.price))&&(!c.part||Number.isFinite(+c.part))&&(!c.dep||Number.isFinite(+c.dep)))&&(!d.pt||Array.isArray(d.pt))&&(!d.pp||Array.isArray(d.pp))&&(!d.tr||Array.isArray(d.tr))&&(!d.ledger||Array.isArray(d.ledger))&&(!d.ledger||d.ledger.every(x=>x&&Number.isFinite(+x.id)&&['income','expense'].includes(x.kind)&&Number.isFinite(+x.amount)&&x.amount>0&&typeof x.title==='string'))&&(!d.stock||Array.isArray(d.stock)&&d.stock.length<10000&&d.stock.every(x=>x&&Number.isFinite(+x.id)&&typeof x.name==='string'&&x.name.trim()&&['qty','minQty','cost','price'].every(k=>Number.isFinite(+x[k])&&+x[k]>=0)))&&(!d.stockMoves||Array.isArray(d.stockMoves)&&d.stockMoves.length<100000&&d.stockMoves.every(x=>x&&Number.isFinite(+x.id)&&Number.isFinite(+x.itemId)&&['opening','buy','sale'].includes(x.type)&&Number.isFinite(+x.qty)&&+x.qty>0))&&(!d.photos||(typeof d.photos==='object'&&!Array.isArray(d.photos)&&Object.values(d.photos).every(a=>Array.isArray(a)&&a.length<=3&&a.every(v=>typeof v==='string'&&v.startsWith('data:image/')&&v.length<3000000))));}
 BU=async function(sh,q){try{const data=await mobileYarBackupJSON(),name='mobileyar-backup-'+today()+'.json',P=window.Capacitor&&Capacitor.Plugins;if(P&&P.Filesystem){const folder=(D.bf||'MobileYar').replace(/[\\\\/:*?\"<>|]/g,'').trim()||'MobileYar';if(!sh){try{await P.Filesystem.writeFile({path:folder+'/'+name,data:data,directory:'DOCUMENTS',encoding:'utf8',recursive:true});D.bk=Date.now();save();R();return toast('پشتیبان همراه عکس‌ها ذخیره شد: Documents/'+folder);}catch(e){}}if(q)return;const f=await P.Filesystem.writeFile({path:name,data:data,directory:'CACHE',encoding:'utf8'});await P.Share.share({title:'پشتیبان موبایل‌یار',files:[f.uri]});D.bk=Date.now();save();R();return toast('پشتیبان آماده اشتراک‌گذاری است');}if(q)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download=name;a.click();D.bk=Date.now();save();R();toast('فایل پشتیبان همراه عکس‌ها دانلود شد');}catch(e){toast('پشتیبان‌گیری ناموفق بود: '+(e.message||''));}};
-IM=async function(f){if(!f)return;try{const t=await f.text();if(t.length>45*1024*1024)throw new Error('فایل بیش از حد بزرگ است');const d=JSON.parse(t);if(!mobileYarValidBackup(d))throw new Error('ساختار فایل پشتیبان معتبر نیست');if(!confirm('اطلاعات فعلی با اطلاعات این فایل جایگزین می‌شود. قبل از ادامه مطمئن شو نسخه پشتیبان داری. ادامه می‌دهی؟'))return;const old=D,oldPin=D.pin,oldTg=D.tg,photos=d.photos&&typeof d.photos==='object'?d.photos:{},next={...DEF,...d,shop:{...DEF.shop,...(d.shop||{})},tg:oldTg,pin:oldPin,ledger:Array.isArray(d.ledger)?d.ledger:[]};delete next.photos;delete next.backupVersion;delete next.exportedAt;next.c=next.c.map(c=>({...c,price:+c.price||0,part:+c.part||0,dep:+c.dep||0}));D=next;if(!save()){D=old;throw new Error('فضای ذخیره‌سازی کافی نیست؛ اطلاعات قبلی حفظ شد');}const ids=new Set([...(old.c||[]).map(c=>String(c.id)),...(old.tr||[]).map(c=>String(c.id)),...(D.c||[]).map(c=>String(c.id)),...(D.tr||[]).map(c=>String(c.id))]);for(const id of ids){const arr=photos[id]||[];await PS(+id,Array.isArray(arr)?arr:[]);}R();toast('بازیابی انجام شد؛ عکس‌ها برگشتند و رمز و تلگرام این گوشی حفظ شدند');}catch(e){toast('بازیابی انجام نشد: '+(e.message||'فایل نامعتبر است'));}};
+IM=async function(f){
+ if(!f)return;
+ let old=null,oldPhotos={},ids=[];
+ try{
+  const t=await f.text();
+  if(t.length>45*1024*1024)throw new Error('فایل بیش از حد بزرگ است');
+  const d=JSON.parse(t);
+  if(!mobileYarValidBackup(d))throw new Error('ساختار فایل پشتیبان معتبر نیست');
+  if(!confirm('اطلاعات فعلی با اطلاعات این فایل جایگزین می‌شود. قبل از ادامه مطمئن شو نسخه پشتیبان داری. ادامه می‌دهی؟'))return;
+  old=D;
+  const photos=d.photos&&typeof d.photos==='object'?d.photos:{};
+  const next={...DEF,...d,shop:{...DEF.shop,...(d.shop||{})},tg:old.tg,pin:old.pin,ledger:Array.isArray(d.ledger)?d.ledger:[]};
+  delete next.photos;delete next.backupVersion;delete next.exportedAt;
+  next.c=next.c.map(c=>({...c,price:+c.price||0,part:+c.part||0,dep:+c.dep||0}));
+  ids=[...new Set([...(old.c||[]),...(old.tr||[]),...(next.c||[]),...(next.tr||[])].map(c=>String(c.id)))];
+  for(const id of ids)oldPhotos[id]=await PG(+id);
+  D=next;
+  if(!save()){D=old;throw new Error('فضای ذخیره‌سازی کافی نیست؛ اطلاعات قبلی حفظ شد');}
+  try{
+   for(const id of ids){const arr=photos[id]||[];await PS(+id,Array.isArray(arr)?arr:[]);}
+  }catch(photoError){
+   D=old;save();
+   for(const id of ids){try{await PS(+id,oldPhotos[id]||[])}catch(rollbackError){console.error('photo rollback failed',id,rollbackError)}}
+   throw new Error('بازگردانی عکس‌ها کامل نشد؛ اطلاعات قبلی بازیابی شد. دوباره فضای خالی را بررسی کن.');
+  }
+  R();toast('بازیابی کامل شد؛ اطلاعات، عکس‌ها و تنظیمات محرمانه این گوشی حفظ شدند');
+ }catch(e){if(old&&D!==old){D=old;save();}toast('بازیابی انجام نشد: '+(e.message||'فایل نامعتبر است'));}
+};
 TG=async function(test){const t=D.tg;if(!t.t||!t.c){toast('توکن و شناسه‌ی چت را وارد کن');return 0;}try{const fm=new FormData();fm.append('chat_id',t.c);fm.append('caption',nm()+(test?' - ارسال آزمایشی':' - پشتیبان خودکار '+jd(today())));fm.append('document',new Blob([await mobileYarBackupJSON()],{type:'application/json'}),'mobileyar-backup-'+today()+'.json');const r=await fetch('https://api.telegram.org/bot'+t.t+'/sendDocument',{method:'POST',body:fm}),j=await r.json();if(!j.ok)throw new Error(j.description||'خطا');t.last=Date.now();D.bk=Date.now();save();toast(test?'ارسال آزمایشی موفق بود ✓':'پشتیبان همراه عکس‌ها به تلگرام ارسال شد');return 1;}catch(e){toast(/fetch|network/i.test(e.message)?'اتصال برقرار نشد؛ اینترنت را بررسی کن':'ارسال نشد: '+e.message);return 0;}};
 
 /* PBKDF2 PIN storage. Existing SHA-256 PINs are migrated after the next successful unlock. */
