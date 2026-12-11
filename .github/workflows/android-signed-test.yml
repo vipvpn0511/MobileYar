@@ -84,6 +84,12 @@ jobs:
           VERSION_CODE: ${{ inputs.version_code }}
           VERSION_NAME: ${{ inputs.version_name }}
         run: |
+          if [ -z "$VERSION_CODE" ]; then VERSION_CODE=$(sed -n 's/^version_code=//p' signed-build-trigger.txt | tail -1); fi
+          if [ -z "$VERSION_NAME" ]; then VERSION_NAME=$(sed -n 's/^version_name=//p' signed-build-trigger.txt | tail -1); fi
+          VERSION_CODE=${VERSION_CODE:-1}
+          VERSION_NAME=${VERSION_NAME:-1.0.0}
+          echo "VERSION_CODE=$VERSION_CODE" >> "$GITHUB_ENV"
+          echo "VERSION_NAME=$VERSION_NAME" >> "$GITHUB_ENV"
           npx cap sync android
           mkdir -p android/app
           echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/app/mobileyar-release.jks
@@ -133,6 +139,6 @@ jobs:
           "$AAPT" dump badging "$APK" | grep -E "package:|application-label"
       - uses: actions/upload-artifact@v4
         with:
-          name: mobileyar-signed-v${{ inputs.version_code }}
+          name: mobileyar-signed-update-test
           path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
