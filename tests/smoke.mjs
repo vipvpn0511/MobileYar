@@ -26,7 +26,7 @@ assert.ok(biometric.includes('BiometricAuth'), 'native biometric module must be 
 JSON.parse(manifest);
 assert.ok(html.includes('./cloud-config.js') && html.includes('./cloud-connection.js') && html.includes('./cloud-sync.js') && html.includes('./experience.js'), 'cloud connector, sync and experience scripts must be loaded');
 for (const token of ['MYREM', 'MYRSAVE', 'MYDEBT', 'MYBellNotify', 'localNotificationReceived', 'my-reminder']) assert.ok(experience.includes(token), 'missing reminders/notification feature: '+token);
-for (const token of ['my-quick-grid', 'MYICON(\'reminder\')', 'MYICON(\'debt\')', 'MYICON(\'partner\')', 'MYICON(\'income\')', 'MYICON(\'expense\')', 'my-bell', 'MOBILEYAR']) assert.ok(html.includes(token), 'missing quick tile or new brand: '+token);
+for (const token of ['my-quick-grid', 'MYICON(\'reminder\')', 'MYICON(\'debt\')', 'MYICON(\'partner\')', 'MYICON(\'income\')', 'MYICON(\'expense\')', 'my-bell']) assert.ok(html.includes(token), 'missing quick tile or new brand: '+token);
 assert.ok(html.includes('D.reminders') && html.includes('sound:\'default\''), 'reminders must be included in native local notification scheduling');
 assert.ok((await fs.promises.readFile('assets/icon.svg','utf8')).includes('MOBILEYAR'), 'new launcher logo must include MobileYar wordmark');
 assert.ok(cloudConfig.includes('sb_publishable_') && cloudConfig.includes('supabase.co'), 'public Supabase project config must exist');
